@@ -1,11 +1,12 @@
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
+import { tmpdir } from 'node:os';
 
 for (const f of ['public/index.html', 'public/paiement-test.html']) {
   const s = fs.readFileSync(f, 'utf8');
   const scripts = [...s.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-  const out = path.join(process.env.TEMP || '.', 'chk.js');
+  const out = path.join(tmpdir(), `pump-challenge-${path.basename(f)}.js`);
   fs.writeFileSync(out, scripts.join('\n;\n'));
   try {
     execFileSync(process.execPath, ['--check', out], { stdio: 'inherit' });
