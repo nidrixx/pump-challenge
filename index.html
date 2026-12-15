@@ -139,6 +139,7 @@ a{color:inherit}
 .notice.warn .ic{color:var(--orange)}
 #serverBanner{position:fixed;top:0;left:0;right:0;z-index:300;background:#3A1220;border-bottom:1px solid rgba(255,77,106,.4);
   padding:10px 16px;font-size:12px;color:#FFD7DE;text-align:center;line-height:1.5}
+body.github-pages #serverBanner{background:#10251c;border-color:rgba(95,215,145,.35);color:#c9f5da}
 body.has-banner{padding-top:44px}
 .spinner{width:14px;height:14px;border:2px solid rgba(10,11,14,.3);border-top-color:#0A0B0E;border-radius:50%;
   display:inline-block;animation:spin .7s linear infinite}
@@ -520,8 +521,8 @@ body.in-app #cookieBanner{bottom:88px}
   <nav class="nav">
     <div class="logo"><img src="push365-logo.png" alt="POUSSE. ENCORE." class="logo-img"><span class="logo-word">POUSSE. <span>ENCORE.</span></span></div>
     <div style="display:flex;gap:8px">
-      <button class="btn btn-quiet btn-sm" onclick="openAuth('login')">Connexion</button>
-      <button class="btn btn-primary btn-sm" onclick="openAuth('signup')">Créer un compte</button>
+      <button class="btn btn-quiet btn-sm" onclick="startStaticApp()">Ouvrir l'application</button>
+      <button class="btn btn-primary btn-sm" onclick="startStaticApp()">Commencer</button>
     </div>
   </nav>
 
@@ -530,8 +531,8 @@ body.in-app #cookieBanner{bottom:88px}
     <h1>365 jours pour<br>devenir une <em>machine</em><br>de pompes</h1>
     <p>Un défi par jour, de 1 à 365 pompes. Enchaîne ou fragmente ton volume, fais valider ta réalisation face caméra, suis ta progression avec le Mini Coach et débloque les circuits Pro.</p>
     <div class="hero-cta">
-      <button class="btn btn-primary" onclick="openAuth('signup')">Commencer gratuitement<svg class="ic ic-sm"><use href="#i-chevron"/></svg></button>
-      <button class="btn btn-ghost" onclick="openAuth('login')">J'ai déjà un compte</button>
+      <button class="btn btn-primary" onclick="startStaticApp()">Commencer gratuitement<svg class="ic ic-sm"><use href="#i-chevron"/></svg></button>
+      <button class="btn btn-ghost" onclick="startStaticApp()">Continuer ma progression</button>
     </div>
     <div class="stats-row">
       <div class="stat"><b>365</b><span>Jours de défis</span></div>
@@ -917,6 +918,7 @@ body.in-app #cookieBanner{bottom:88px}
    POUSSE. ENCORE. — application (API serveur + cache local)
    ========================================================= */
 const LS = 'pousse_encore_cache_v1';
+const STATIC_MODE = location.hostname.endsWith('github.io');
 const I = (n, cls='') => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 
 /* ---------- client API ---------- */
@@ -1067,7 +1069,7 @@ const LEGAL = {
 /* ---------- état ---------- */
 const DEF_STATE = () => ({
   user:null, plan:'base', obDone:false,
-  day:1, dayDone:[], mode365:'fragmente', series365:3, beginnerType:'diamant',
+  day:1, dayDone:[], last365Date:null, mode365:'fragmente', series365:3, beginnerType:'diamant',
   progress:{}, sessions:[], tipIndex:0,
   referral:{ code:'', conversions:0, pending:0, earned:false, used:false, sponsorApplied:null, sponsorStatus:null },
   refCode:'', refUsed:false, refEarned:false, refConversions:0, refPending:0, sponsorApplied:null,
@@ -1078,6 +1080,11 @@ let S = (() => {
   try { const r = localStorage.getItem(LS); return r ? Object.assign(DEF_STATE(), JSON.parse(r)) : DEF_STATE(); }
   catch { return DEF_STATE(); }
 })();
+
+function startStaticApp(){
+  if(S.obDone) enterApp();
+  else startOnboarding();
+}
 
 /* L'etat fait autorite cote serveur : le client ne fait que le mettre en cache. */
 function applyState(st) {
@@ -1386,6 +1393,7 @@ function coachTip(d){ S.tipIndex=(S.tipIndex+d+TIPS.length)%TIPS.length; save();
 
 /* ---------- referral ---------- */
 function renderReferral(){
+  if(STATIC_MODE) return;
   const code = S.refCode || '—';
   document.getElementById('refCode').value = code;
   const pending = S.refPending || 0;
@@ -1427,7 +1435,8 @@ async function applySponsorCode(){
 
 /* ---------- plans ---------- */
 function renderPlans(){
-  document.getElementById('plansGrid').innerHTML=Object.entries(PLANS).map(([k,p])=>{
+  const plans=Object.entries(PLANS).filter(([k])=>!STATIC_MODE||k==='base');
+  document.getElementById('plansGrid').innerHTML=plans.map(([k,p])=>{
     const cur=S.plan===k, hot=k==='max';
     const cta = cur
       ? `<div class="current">${I('check','ic-sm')}Offre actuelle</div>`
@@ -1447,6 +1456,10 @@ function renderPlans(){
 function renderBillingNotice(){
   const box = document.getElementById('billingNotice');
   if (!box) return;
+  if(STATIC_MODE){
+    box.innerHTML='<div class="notice warn"><span>Les abonnements et paiements ne sont pas disponibles sur la version gratuite GitHub Pages.</span></div>';
+    return;
+  }
   if (!CFG) { box.innerHTML = ''; return; }
   const stripeOk = Boolean(CFG.billing?.stripeConfigured);
   const paypalOk = Boolean(CFG.paypal?.configured);
@@ -1465,6 +1478,7 @@ function renderBillingNotice(){
 let payPlan = null;
 
 function subscribe(plan){
+  if(STATIC_MODE){ toast('Les offres payantes nécessitent un serveur et ne sont pas disponibles sur GitHub Pages.','info'); return; }
   if (!S.user) { openAuth('signup'); return; }
   if (S.user?.founder) { toast('Tu es fondateur : l’offre Max t’est offerte à vie, aucun paiement nécessaire.','info'); return; }
   if (plan === 'base') {
@@ -1554,6 +1568,20 @@ function renderAccount(){
   document.getElementById('acctDay').textContent='Jour '+S.day;
   document.getElementById('acctDone').textContent=Object.values(S.progress).filter(p=>p.done).length;
 
+  if(STATIC_MODE){
+    document.getElementById('acctName').textContent='Visiteur';
+    document.getElementById('acctMail').textContent='Données enregistrées sur cet appareil';
+    document.getElementById('acctMethod').textContent='Sans compte';
+    document.getElementById('acctCode').textContent='Indisponible';
+    document.getElementById('subPlan').textContent='Fonctionnalité serveur indisponible';
+    document.getElementById('subStatus').textContent='Version locale';
+    document.getElementById('subDateLabel').textContent='Paiements';
+    document.getElementById('subDate').textContent='Désactivés';
+    document.querySelectorAll('#tab-compte .acct > div:nth-child(2) > .panel:first-child button').forEach(b=>b.classList.add('hidden'));
+    document.querySelectorAll('#tab-compte .acct > div:nth-child(2) > .panel:last-child button[onclick*="logout"], #tab-compte .acct > div:nth-child(2) > .panel:last-child button[onclick*="openDeleteAccount"]').forEach(b=>b.classList.add('hidden'));
+    return;
+  }
+
   const sub=S.subscription;
   const founder = sub?.status==='founder' || Boolean(u.founder);
   document.getElementById('subPlan').textContent = founder
@@ -1598,6 +1626,14 @@ function renderAccount(){
 }
 
 async function logout(){
+  if(STATIC_MODE){
+    if(!confirm('Effacer la progression enregistrée sur cet appareil ?')) return;
+    S=DEF_STATE();
+    try { localStorage.removeItem(LS); } catch {}
+    show('screen-landing');
+    toast('Progression locale effacée.');
+    return;
+  }
   try { await api('POST','/api/auth/logout'); } catch {}
   S = DEF_STATE();
   try { localStorage.removeItem(LS); } catch {}
@@ -1857,8 +1893,34 @@ async function finishChallenge(){
   btn.disabled=true;
   btn.innerHTML='<span class="spinner"></span>Validation…';
   try {
-    const res=await api('POST','/api/workouts',payload);
-    applyState(res.state);
+    let res;
+    if(STATIC_MODE){
+      const today=new Date().toISOString().slice(0,10);
+      if(c.kind==='365'&&S.last365Date===today) throw new Error('Le défi 365 du jour est déjà validé. Reviens demain.');
+      const detail=c.kind==='365'
+        ? (S.mode365==='fragmente'?`${effSeries()} série${effSeries()>1?'s':''}`:'enchaîné')
+        : c.kind==='beginner'?`5 + 5 + 5 · ${S.beginnerType}`:'';
+      if(c.kind==='365'){
+        S.dayDone.push(S.day);
+        S.dayDone=S.dayDone.slice(-400);
+        S.last365Date=today;
+        S.day=Math.min(365,S.day+1);
+      }
+      if(c.kind==='circuit'){
+        const progress=challengeState(c.id);
+        progress.sets+=1;
+        progress.done=true;
+      }
+      S.sessions.unshift({date:new Date().toISOString(),id:c.id,name:c.name,reps:total,detail});
+      S.sessions=S.sessions.slice(0,60);
+      save(true);
+      renderAll();
+      res={result:{day:S.day,reps:total}};
+    } else {
+      const data=await api('POST','/api/workouts',payload);
+      applyState(data.state);
+      res={result:data};
+    }
     const dayMsg = c.kind==='365' ? ` Jour ${res.result.day} débloqué.` : '';
     stopSession(false);
     toast(`Défi validé : ${res.result.reps} pompes.${dayMsg}`);
@@ -2119,6 +2181,23 @@ async function refreshState(retries = 0) {
 }
 
 async function boot() {
+  if(STATIC_MODE){
+    document.body.classList.add('github-pages');
+    S=Object.assign(DEF_STATE(),S,{
+      user:null,plan:'base',subscription:null,
+      refCode:'',refUsed:false,refEarned:false,refConversions:0,refPending:0,sponsorApplied:null,
+      referral:DEF_STATE().referral,
+    });
+    try { localStorage.setItem(LS,JSON.stringify(S)); } catch {}
+    document.querySelectorAll('.tabbar button[data-tab="parrainage"], #tab-parrainage').forEach(el=>el.classList.add('hidden'));
+    initCookies();
+    renderAll();
+    showServerBanner('Version gratuite GitHub Pages : progression locale sur cet appareil. Comptes, synchronisation et paiements indisponibles.');
+    if(S.obDone) enterApp();
+    else show('screen-landing');
+    return;
+  }
+
   initCookies();
   renderAll();
   const params = new URLSearchParams(location.search);

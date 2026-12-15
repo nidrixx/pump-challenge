@@ -50,7 +50,7 @@ function normalizeKey(raw) {
 export const config = {
   env: process.env.NODE_ENV || 'development',
   port: int(process.env.PORT, 3000),
-  host: process.env.HOST || '0.0.0.0',
+  host: process.env.HOST || '127.0.0.1',
   /* URL publique utilisee pour les redirections Stripe et la verification d'origine. */
   appUrl: (process.env.APP_URL || `http://localhost:${int(process.env.PORT, 3000)}`).replace(/\/+$/, ''),
   dbFile: process.env.DB_FILE ? join(ROOT, process.env.DB_FILE) : join(ROOT, 'data', 'pousse-encore.db'),

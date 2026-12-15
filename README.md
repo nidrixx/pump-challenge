@@ -14,11 +14,15 @@ ses préférences (objectif, variante, consentement cookies).
 
 Aucune dépendance npm : uniquement Node.js (>= 22.5, pour `node:sqlite`).
 
-## Déploiement Render
+## GitHub Pages gratuit
 
-Le fichier `render.yaml` décrit le service Docker, son contrôle de santé et son disque
-persistant SQLite. Après la création du service, renseigne `APP_URL` avec l'URL HTTPS finale
-attribuée par Render.
+La racine du dépôt contient la version statique publiée sur GitHub Pages. Les défis 365
+Jours et Débutant, ainsi que la progression, fonctionnent sans compte et sont enregistrés
+uniquement dans le stockage local du navigateur. Les données ne sont ni synchronisées ni
+récupérables depuis un autre appareil. Comptes, connexion, Mini Coach Avancé, parrainage et
+paiements nécessitent le serveur Node ci-dessous et ne sont pas disponibles sur GitHub Pages.
+
+GitHub Pages déploie automatiquement la branche `main` depuis la racine du dépôt.
 
 ```bash
 cd pump
