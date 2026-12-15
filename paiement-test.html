@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paiement test — POUSSE. ENCORE.</title>
+<style>
+  :root{
+    --bg:#07080B;--card:#101218;--card2:#161922;--line:#232733;--line2:#2E3442;
+    --txt:#F2F4F8;--muted:#9AA3B2;--dim:#687182;--lime:#C8FF4B;--orange:#FF6B35;
+    --red:#FF4D6A;--blue:#6BB8FF;--radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:radial-gradient(1200px 600px at 50% -10%,rgba(200,255,75,.09),transparent 60%),var(--bg);
+    color:var(--txt);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .card{
+    width:100%;max-width:460px;background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:22px;padding:28px 24px;
+    box-shadow:0 30px 80px rgba(0,0,0,.55);
+  }
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+  .brand .mark{width:38px;height:38px;border-radius:11px;background:var(--lime);display:grid;place-items:center;color:#0A0B0E}
+  .brand b{font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+  .brand small{display:block;font-size:10px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase;margin-top:2px}
+  .tag{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--orange);background:rgba(255,107,53,.1);
+    border:1px solid rgba(255,107,53,.3);border-radius:999px;padding:6px 11px;margin-bottom:16px}
+  h1{font-size:22px;line-height:1.25;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:13px;line-height:1.6;margin-top:8px}
+  .summary{margin:22px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:13px 15px;font-size:13px;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .row span{color:var(--muted)}
+  .row b{text-align:right}
+  .row.total{background:rgba(200,255,75,.05)}
+  .row.total b{color:var(--lime);font-size:16px}
+  .terms{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--muted);line-height:1.55;margin:6px 0 18px;cursor:pointer}
+  .terms input{width:17px;height:17px;accent-color:var(--lime);margin-top:1px;flex:0 0 auto}
+  .terms a{color:var(--lime);text-decoration:underline;cursor:pointer}
+  button{
+    font:inherit;cursor:pointer;border:0;border-radius:12px;padding:15px 18px;font-weight:800;
+    letter-spacing:.02em;transition:.16s;width:100%;
+  }
+  .primary{background:var(--lime);color:#0A0B0E;box-shadow:0 10px 28px rgba(200,255,75,.18)}
+  .primary:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px)}
+  .primary:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+  .ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line2)}
+  .ghost:hover{background:var(--card)}
+  .spinner{width:14px;height:14px;border:2px solid rgba(10,11,14,.3);border-top-color:#0A0B0E;border-radius:50%;
+    display:inline-block;vertical-align:-2px;margin-right:8px;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .note{font-size:11px;color:var(--dim);line-height:1.6;text-align:center;margin-top:14px}
+  .alert{display:none;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.55;border-radius:12px;
+    padding:12px 14px;margin-bottom:16px;background:rgba(255,77,106,.08);border:1px solid rgba(255,77,106,.3);color:#FFC9D3}
+  .alert.show{display:flex}
+  .alert .ic{width:16px;height:16px;flex:0 0 auto;margin-top:1px}
+  .done{display:none;text-align:center;padding:10px 0}
+  .done.show{display:block}
+  .done .tick{width:64px;height:64px;border-radius:50%;background:rgba(200,255,75,.12);border:1px solid rgba(200,255,75,.35);
+    display:grid;place-items:center;margin:0 auto 16px;color:var(--lime)}
+  .link{display:inline-block;margin-top:10px;color:var(--lime);font-size:12.5px;text-decoration:underline;cursor:pointer}
+  .ic{width:18px;height:18px}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 16H3L12 3z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+</svg>
+
+<main class="card">
+  <div class="brand">
+    <span class="mark"><svg class="ic"><use href="#i-bolt"/></svg></span>
+    <div><b>Pousse. Encore.</b><small>Paiement sécurisé</small></div>
+  </div>
+
+  <span class="tag"><svg style="width:11px;height:11px"><use href="#i-lock"/></svg>Caisse d’essai — aucun débit</span>
+  <h1 id="title">Chargement du paiement…</h1>
+  <p class="sub" id="subtitle">Vérification de ton lien de paiement test.</p>
+
+  <div class="alert" id="alert">
+    <svg class="ic"><use href="#i-alert"/></svg>
+    <span id="alertText"></span>
+  </div>
+
+  <div id="payPane" class="hidden">
+    <div class="summary" id="summary"></div>
+    <label class="terms"><input type="checkbox" id="terms">
+      <span>J’accepte les <a onclick="event.preventDefault();openTerms()">conditions générales de vente</a> et je comprends qu’il s’agit d’un paiement test : aucun montant ne sera débité.</span></label>
+    <button class="primary" id="payBtn" onclick="pay()">Activer mon abonnement test</button>
+    <p class="note">Ce parcours simule l’activation d’un abonnement sans carte bancaire. Pour encaisser de vrais paiements, renseigne tes clés Stripe dans le fichier <code>.env</code>.</p>
+  </div>
+
+  <div class="done" id="donePane">
+    <div class="tick"><svg style="width:30px;height:30px"><use href="#i-check"/></svg></div>
+    <h1>Abonnement activé</h1>
+    <p class="sub">Ton offre est active. Redirection vers l’application…</p>
+    <a class="link" href="/?billing=success&test=1">Retourner à l’application</a>
+  </div>
+
+  <div id="authPane" class="hidden">
+    <p class="sub">Connecte-toi avec le compte qui a initié ce paiement, puis rouvre ce lien.</p>
+    <a class="link" href="/?next=offres">Aller à la connexion</a>
+  </div>
+</main>
+
+<script>
+const token = new URLSearchParams(location.search).get('token') || '';
+const $ = (id) => document.getElementById(id);
+
+function showAlert(message) {
+  $('alertText').textContent = message;
+  $('alert').classList.add('show');
+}
+function fail(title, message) {
+  $('title').textContent = title;
+  $('subtitle').textContent = message;
+  $('alert').classList.remove('show');
+  $('payPane').classList.add('hidden');
+}
+
+function openTerms() {
+  window.open('/#legal', '_blank', 'noopener');
+}
+
+async function load() {
+  if (!token) {
+    fail('Lien invalide', 'Ce lien de paiement est incomplet. Relance la souscription depuis l’onglet Offres.');
+    return;
+  }
+  let res;
+  try {
+    res = await fetch(`/api/billing/sandbox?token=${encodeURIComponent(token)}`, {
+      credentials: 'same-origin',
+      headers: { Accept: 'application/json' },
+    });
+  } catch {
+    fail('Serveur injoignable', 'Le serveur de paiement ne répond pas. Vérifie que le backend est démarré.');
+    return;
+  }
+
+  let data = null;
+  try { data = await res.json(); } catch { data = null; }
+
+  if (res.status === 401) {
+    $('title').textContent = 'Connexion requise';
+    $('subtitle').textContent = 'Ce paiement est rattaché à un compte.';
+    $('authPane').classList.remove('hidden');
+    return;
+  }
+  if (!res.ok) {
+    fail('Paiement indisponible', data?.error?.message || 'Ce lien de paiement n’est plus valide.');
+    return;
+  }
+
+  $('title').textContent = `Offre ${data.planName}`;
+  $('subtitle').textContent = `Abonnement mensuel sans engagement pour ${data.email}.`;
+  $('summary').innerHTML = `
+    <div class="row"><span>Offre</span><b>${data.planName}</b></div>
+    <div class="row"><span>Compte</span><b>${data.email}</b></div>
+    <div class="row"><span>Facturation</span><b>Mensuelle, sans engagement</b></div>
+    <div class="row total"><span>Montant test</span><b>${(data.amount / 100).toFixed(2).replace('.', ',')} €</b></div>`;
+  $('payPane').classList.remove('hidden');
+  $('terms').focus();
+}
+
+async function pay() {
+  if (!$('terms').checked) {
+    showAlert('Coche la case d’acceptation des conditions générales pour continuer.');
+    return;
+  }
+  const btn = $('payBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Activation…';
+  $('alert').classList.remove('show');
+  try {
+    const res = await fetch('/api/billing/sandbox/complete', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ token, acceptTerms: true }),
+    });
+    let data = null;
+    try { data = await res.json(); } catch { data = null; }
+    if (!res.ok) {
+      throw new Error(data?.error?.message || 'Activation impossible.');
+    }
+    $('payPane').classList.add('hidden');
+    $('donePane').classList.add('show');
+    $('title').textContent = '';
+    $('subtitle').textContent = '';
+    setTimeout(() => { location.assign('/?billing=success&test=1'); }, 1400);
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = 'Activer mon abonnement test';
+    showAlert(err.message);
+  }
+}
+
+load();
+</script>
+</body>
+</html>
