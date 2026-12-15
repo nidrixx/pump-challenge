@@ -1,14 +1,15 @@
-import { DatabaseSync } from 'node:sqlite';
-import { mkdirSync } from 'node:fs';
-import { dirname } from 'node:path';
 import { randomBytes } from 'node:crypto';
-import { config } from './config.js';
 
-mkdirSync(dirname(config.dbFile), { recursive: true });
+let activeDatabase = null;
+export const db = new Proxy({}, {
+  get(_target, property) {
+    if (!activeDatabase) throw new Error('Database adapter has not been initialized.');
+    const value = activeDatabase[property];
+    return typeof value === 'function' ? value.bind(activeDatabase) : value;
+  },
+});
 
-export const db = new DatabaseSync(config.dbFile);
-
-db.exec(`
+const schema = `
   PRAGMA journal_mode = WAL;
   PRAGMA foreign_keys = ON;
   PRAGMA busy_timeout = 5000;
@@ -152,13 +153,18 @@ db.exec(`
   );
 
   CREATE INDEX IF NOT EXISTS idx_audit_user ON audit_log(user_id, created_at DESC);
-`);
+`;
 
-/* Migration douce pour les bases deja creees avant l'ajout des comptes OAuth,
-   de PayPal et de la confirmation de majorite. */
-{
-  const columns = db.prepare('PRAGMA table_info(users)').all();
-  const has = (name) => columns.some((c) => c.name === name);
+export function initializeDatabase(database, { migrate = true } = {}) {
+  activeDatabase = database;
+  activeDatabase.exec(schema);
+
+  if (!migrate) return;
+
+  /* Migration douce pour les bases deja creees avant l'ajout des comptes OAuth,
+     de PayPal et de la confirmation de majorite. */
+  const columns = activeDatabase.prepare('PRAGMA table_info(users)').all();
+  const has = (name) => columns.some((column) => column.name === name);
   const additions = [
     ['password_set', 'ALTER TABLE users ADD COLUMN password_set INTEGER NOT NULL DEFAULT 1'],
     ['paypal_subscription_id', 'ALTER TABLE users ADD COLUMN paypal_subscription_id TEXT'],
@@ -166,9 +172,9 @@ db.exec(`
     ['adult_confirmed_at', 'ALTER TABLE users ADD COLUMN adult_confirmed_at TEXT'],
   ];
   for (const [name, sql] of additions) {
-    if (!has(name)) db.exec(sql);
+    if (!has(name)) activeDatabase.exec(sql);
   }
-  db.exec('CREATE INDEX IF NOT EXISTS idx_users_paypal_sub ON users(paypal_subscription_id)');
+  activeDatabase.exec('CREATE INDEX IF NOT EXISTS idx_users_paypal_sub ON users(paypal_subscription_id)');
 }
 
 export const now = () => new Date().toISOString();
@@ -197,6 +203,7 @@ export function audit(userId, action, meta, ip) {
 
 /* Verrou d'ecriture simple autour des transitions de facturation/parrainage. */
 export function transaction(fn) {
+  if (typeof db.transactionSync === 'function') return db.transactionSync(fn);
   db.exec('BEGIN IMMEDIATE');
   try {
     const result = fn();

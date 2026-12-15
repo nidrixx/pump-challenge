@@ -14,12 +14,38 @@ ses préférences (objectif, variante, consentement cookies).
 
 Aucune dépendance npm : uniquement Node.js (>= 22.5, pour `node:sqlite`).
 
-## Hébergement GitHub Pages
+## Déploiement gratuit sur Cloudflare Workers
 
-GitHub Pages publie l'interface depuis la racine du dépôt, mais ne peut pas exécuter le
-serveur Node. Les comptes, la progression synchronisée, le parrainage et les paiements
-nécessitent que le serveur Node ci-dessous soit démarré et accessible. Sans ce backend,
-les requêtes `/api/*` renvoient 404 sur GitHub Pages.
+GitHub reste le dépôt du code; Cloudflare exécute l'interface et l'API sur la même origine.
+Le Worker sert les fichiers `public/`, relaie les routes `/api/*` et conserve les données
+dans un SQLite Durable Object. L'application devient accessible à l'adresse
+`https://pousse-encore.<sous-domaine-compte>.workers.dev` attribuée par Cloudflare.
+
+Connecte le dépôt à **Workers & Pages → Create application → Workers → Connect to Git**.
+Cloudflare détecte `wrangler.jsonc`; configure `npx wrangler deploy` comme commande de
+déploiement. Dans les paramètres du Worker, ajoute comme secrets les valeurs nécessaires de
+`.env.example`, sans publier `.env`. Génère `OAUTH_STATE_SECRET` et `MIGRATION_SECRET` avec
+`openssl rand -hex 32`.
+
+Après le premier déploiement, remplace les URI de callback Google/Apple et les URL webhook
+Stripe/PayPal avec l'adresse `workers.dev` affichée par Cloudflare. Sans ces clés et callbacks,
+les parcours de paiement ou OAuth restent désactivés. Le forfait gratuit impose ses quotas.
+
+Pour transférer une base SQLite existante, ajoute temporairement `MIGRATION_SECRET` dans
+Cloudflare, puis, sur la machine qui détient le fichier de base, lance :
+
+```powershell
+$env:CLOUDFLARE_MIGRATION_TOKEN = Read-Host "Token MIGRATION_SECRET"
+node scripts/migrate-sqlite-to-cloudflare.mjs .\pousse-encore.db https://<worker>.workers.dev
+Remove-Item Env:\CLOUDFLARE_MIGRATION_TOKEN
+```
+
+Le transfert utilise HTTPS, ne copie pas les sessions (les utilisateurs devront se reconnecter)
+et refuse toute base Cloudflare déjà remplie. Après confirmation des comptes, séances et
+abonnements, supprime `MIGRATION_SECRET` des paramètres du Worker puis redéploie.
+
+L'ancienne adresse `github.io` ne peut pas exécuter `/api/*`; utilise l'adresse Worker pour
+la version complète du SaaS.
 
 ```bash
 cd pump

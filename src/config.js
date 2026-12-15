@@ -1,29 +1,12 @@
-import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const ROOT = dirname(fileURLToPath(import.meta.url)).replace(/[\\/]src$/, '');
-const ENV_FILE = join(ROOT, '.env');
+if (typeof WebSocketPair === 'undefined') await import('./load-env.js');
 
-/* Petit parseur .env (aucune dependance). Les variables deja definies dans
-   l'environnement ont la priorite sur le fichier. */
-function loadEnvFile() {
-  if (!existsSync(ENV_FILE)) return;
-  const raw = readFileSync(ENV_FILE, 'utf8');
-  for (const line of raw.split(/\r?\n/)) {
-    const t = line.trim();
-    if (!t || t.startsWith('#')) continue;
-    const i = t.indexOf('=');
-    if (i < 1) continue;
-    const key = t.slice(0, i).trim();
-    let val = t.slice(i + 1).trim();
-    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-      val = val.slice(1, -1);
-    }
-    if (process.env[key] === undefined) process.env[key] = val;
-  }
-}
-loadEnvFile();
+export const ROOT =
+  typeof WebSocketPair !== 'undefined'
+    ? ''
+    : dirname(fileURLToPath(import.meta.url)).replace(/[\\/]src$/, '');
 
 const bool = (v, fallback = false) => {
   if (v === undefined || v === '') return fallback;
@@ -56,6 +39,8 @@ export const config = {
   dbFile: process.env.DB_FILE ? join(ROOT, process.env.DB_FILE) : join(ROOT, 'data', 'pousse-encore.db'),
   sessionDays: int(process.env.SESSION_DAYS, 30),
   trustProxy: bool(process.env.TRUST_PROXY, false),
+  oauthStateSecret: process.env.OAUTH_STATE_SECRET || '',
+  migrationSecret: process.env.MIGRATION_SECRET || '',
 
   stripe: {
     secretKey: process.env.STRIPE_SECRET_KEY || '',

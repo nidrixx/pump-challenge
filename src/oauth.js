@@ -13,15 +13,23 @@ import { config } from './config.js';
 /*  Etat OAuth signe (anti-CSRF, sans cookie cross-site)              */
 /* ------------------------------------------------------------------ */
 
-const STATE_SECRET = randomBytes(32);
 const STATE_TTL_MS = 10 * 60 * 1000;
+const nodeStateSecret = typeof WebSocketPair === 'undefined' ? randomBytes(32) : null;
+
+function stateSecret() {
+  const secret = config.oauthStateSecret || nodeStateSecret;
+  if (!secret) {
+    throw new Error('OAUTH_STATE_SECRET is required to enable OAuth.');
+  }
+  return secret;
+}
 
 function b64url(value) {
   return Buffer.from(value).toString('base64url');
 }
 
 function signState(payload) {
-  return createHmac('sha256', STATE_SECRET).update(payload).digest('base64url');
+  return createHmac('sha256', stateSecret()).update(payload).digest('base64url');
 }
 
 export function createOAuthState(provider) {
@@ -61,8 +69,8 @@ export function redirectUri(provider) {
 
 export function oauthStatus() {
   return {
-    google: config.google.configured,
-    apple: config.apple.configured,
+    google: config.google.configured && Boolean(config.oauthStateSecret || nodeStateSecret),
+    apple: config.apple.configured && Boolean(config.oauthStateSecret || nodeStateSecret),
   };
 }
 

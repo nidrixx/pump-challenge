@@ -92,12 +92,13 @@ export function parseCookies(header) {
 class RateLimiter {
   constructor() {
     this.buckets = new Map();
-    this.timer = setInterval(() => this.cleanup(), 60_000);
-    this.timer.unref?.();
+    this.hits = 0;
   }
 
   hit(key, limit, windowMs) {
     const now = Date.now();
+    this.hits += 1;
+    if (this.hits % 1000 === 0) this.cleanup();
     const arr = this.buckets.get(key) || [];
     const fresh = arr.filter((t) => now - t < windowMs);
     fresh.push(now);
