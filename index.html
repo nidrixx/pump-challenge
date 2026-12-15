@@ -94,9 +94,55 @@ a{color:inherit}
   color:var(--muted);background:var(--card);border:1px solid var(--line);transition:.15s}
 .close-x:hover{color:var(--txt);border-color:var(--line2)}
 .auth-logo{width:46px;height:46px;border-radius:13px;display:block;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.auth-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:var(--card);padding:4px;border-radius:12px;margin:18px 0}
-.auth-tabs button{padding:9px 4px;border-radius:9px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.auth-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;background:var(--card);padding:4px;border-radius:12px;margin:18px 0}
+.auth-tabs button{padding:10px 6px;border-radius:9px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
 .auth-tabs button.on{background:var(--card2);color:var(--txt);box-shadow:inset 0 0 0 1px var(--line2)}
+.oauth-row{display:flex;flex-direction:column;gap:9px;margin:16px 0 0}
+.btn-oauth{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px 14px;border-radius:11px;
+  font-size:12.5px;font-weight:700;letter-spacing:.01em;transition:.16s;border:1px solid transparent}
+.btn-oauth .ic{width:17px;height:17px}
+.btn-google{background:#FFFFFF;color:#1F1F1F;border-color:#FFFFFF}
+.btn-google:hover{background:#F1F3F4}
+.btn-apple{background:#000000;color:#FFFFFF;border-color:#3A3A3A}
+.btn-apple:hover{background:#111111}
+.btn-oauth.is-off{opacity:.62}
+.oauth-sep{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:10px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.14em;margin:16px 0 12px}
+.oauth-sep:before,.oauth-sep:after{content:'';height:1px;background:var(--line);flex:1}
+.oauth-hint{font-size:10.5px;color:var(--dim);text-align:center;line-height:1.5;margin-top:10px}
+.pay-methods{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.pay-btn{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border-radius:12px;text-align:left;
+  border:1px solid var(--line2);background:var(--card);color:var(--txt);transition:.16s}
+.pay-btn:hover:not(:disabled){border-color:var(--lime);background:var(--card2)}
+.pay-btn:disabled{opacity:.6;cursor:default}
+.pay-btn .ic:last-child{margin-left:auto;color:var(--dim)}
+.pay-ic{width:38px;height:38px;flex:0 0 auto;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:15px;letter-spacing:-.03em}
+.pay-ic .ic{width:18px;height:18px}
+.pay-stripe{background:#635BFF;color:#fff}
+.pay-paypal{background:#003087;color:#fff;font-style:italic;font-family:Georgia,serif;font-size:20px}
+.pay-test{background:var(--lime);color:#101010}
+.pay-tx{flex:1;min-width:0}
+.pay-tx b{display:block;font-size:13px;font-weight:700}
+.pay-tx span{display:block;font-size:10.5px;color:var(--dim);margin-top:2px}
+.auth-hint{font-size:11px;color:var(--dim);line-height:1.5;margin-top:6px}
+.auth-error{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.5;color:var(--red);
+  background:rgba(255,77,106,.07);border:1px solid rgba(255,77,106,.28);border-radius:10px;padding:10px 12px;margin:12px 0 0}
+.auth-error .ic{width:14px;height:14px;margin-top:1px}
+.terms-check{display:flex;gap:9px;align-items:flex-start;font-size:11.5px;color:var(--muted);line-height:1.55;margin:4px 0 14px;cursor:pointer}
+.terms-check input{width:16px;height:16px;margin-top:1px;accent-color:var(--lime);flex:0 0 auto}
+.terms-check a{color:var(--lime);text-decoration:underline;cursor:pointer}
+.notice{display:flex;gap:9px;align-items:flex-start;font-size:11.5px;line-height:1.6;border-radius:11px;padding:12px 14px;margin-bottom:14px;
+  background:rgba(107,184,255,.07);border:1px solid rgba(107,184,255,.22);color:#BFD9F5}
+.notice .ic{width:15px;height:15px;margin-top:1px;color:var(--blue)}
+.notice.warn{background:rgba(255,107,53,.07);border-color:rgba(255,107,53,.24);color:#F2CDBB}
+.notice.warn .ic{color:var(--orange)}
+#serverBanner{position:fixed;top:0;left:0;right:0;z-index:300;background:#3A1220;border-bottom:1px solid rgba(255,77,106,.4);
+  padding:10px 16px;font-size:12px;color:#FFD7DE;text-align:center;line-height:1.5}
+body.has-banner{padding-top:44px}
+.spinner{width:14px;height:14px;border:2px solid rgba(10,11,14,.3);border-top-color:#0A0B0E;border-radius:50%;
+  display:inline-block;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .field{margin-bottom:12px}
 .field label{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:6px}
 .field input,.field select{width:100%;padding:13px 14px;border-radius:11px;background:var(--card);border:1px solid var(--line2);
@@ -465,6 +511,8 @@ body.in-app #cookieBanner{bottom:88px}
   <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
   <symbol id="i-dumbbell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></symbol>
   <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-google" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.57-5.15 3.57-8.81z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.92l-3.87-3c-1.07.72-2.44 1.15-4.06 1.15-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.27 14.27a7.2 7.2 0 0 1 0-4.54V6.64H1.29a12 12 0 0 0 0 10.72l3.98-3.09z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.35.61 4.6 1.8l3.44-3.44A11.97 11.97 0 0 0 12 0 12 12 0 0 0 1.29 6.64l3.98 3.09C6.22 6.88 8.87 4.77 12 4.77z"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M16.36 12.9c-.02-2.02 1.65-2.99 1.72-3.04-.94-1.37-2.4-1.56-2.92-1.58-1.24-.13-2.43.73-3.06.73-.63 0-1.6-.71-2.63-.69-1.35.02-2.6.79-3.3 2-1.4 2.43-.36 6.03 1 8 .67.96 1.46 2.04 2.5 2 1-.04 1.38-.65 2.59-.65 1.2 0 1.55.65 2.61.63 1.08-.02 1.76-.98 2.42-1.94.76-1.11 1.08-2.18 1.1-2.24-.02-.01-2.11-.81-2.13-3.22zM14.3 7.02c.55-.67.92-1.6.82-2.52-.79.03-1.75.53-2.32 1.19-.51.59-.96 1.53-.84 2.43.88.07 1.79-.45 2.34-1.1z"/></symbol>
 </svg>
 
 <!-- ============ LANDING ============ -->
@@ -501,7 +549,7 @@ body.in-app #cookieBanner{bottom:88px}
   </div>
 
   <footer class="footer">
-    <div>© 2026 POUSSE. ENCORE. — Prototype de démonstration.</div>
+    <div>© 2026 POUSSE. ENCORE. — Tous droits réservés.</div>
     <nav>
       <a onclick="openLegal('cgv')">CGV</a>
       <a onclick="openLegal('confidentialite')">Confidentialité</a>
@@ -520,14 +568,13 @@ body.in-app #cookieBanner{bottom:88px}
     <h3 id="authTitle">Créer un compte</h3>
     <div class="sub" id="authSub">Rejoins le challenge 365 dès maintenant.</div>
     <div class="auth-tabs">
-      <button class="on" data-m="email" onclick="authMode('email')">Email</button>
-      <button data-m="google" onclick="authMode('google')">Google</button>
-      <button data-m="call" onclick="authMode('call')">Appel</button>
-      <button data-m="id" onclick="authMode('id')">ID + MDP</button>
+      <button class="on" data-m="signup" onclick="authMode('signup')">Créer un compte</button>
+      <button data-m="login" onclick="authMode('login')">Se connecter</button>
     </div>
     <div id="authPane"></div>
     <p style="font-size:10.5px;color:var(--dim);margin-top:16px;line-height:1.6;text-align:center">
-      En continuant, tu acceptes les <a style="color:var(--muted);text-decoration:underline;cursor:pointer" onclick="openLegal('cgv')">CGV</a>
+      Compte protégé par mot de passe chiffré. En continuant, tu acceptes les
+      <a style="color:var(--muted);text-decoration:underline;cursor:pointer" onclick="openLegal('cgv')">CGV</a>
       et la <a style="color:var(--muted);text-decoration:underline;cursor:pointer" onclick="openLegal('confidentialite')">politique de confidentialité</a>.</p>
   </div>
 </div>
@@ -619,8 +666,7 @@ body.in-app #cookieBanner{bottom:88px}
         </div>
         <div class="ref-status" id="refStatus"></div>
         <div class="ref-actions">
-          <button class="btn btn-ghost btn-sm" onclick="simulateFilleul()"><svg class="ic ic-sm"><use href="#i-play"/></svg>Simuler : filleul souscrit l'Avancé</button>
-          <button class="btn btn-quiet btn-sm" onclick="simulateFilleulAbuse()"><svg class="ic ic-sm"><use href="#i-alert"/></svg>Simuler un abus</button>
+          <button class="btn btn-ghost btn-sm" onclick="shareCode()"><svg class="ic ic-sm"><use href="#i-link"/></svg>Partager mon code</button>
         </div>
       </div>
       <div class="sec-title"><h3><svg class="ic"><use href="#i-shield"/></svg> Règles & anti-abus</h3></div>
@@ -637,9 +683,10 @@ body.in-app #cookieBanner{bottom:88px}
     <!-- OFFRES -->
     <section class="tab-pane" id="tab-offres">
       <div class="page-head"><div><h2>Les offres</h2><p>Base gratuit, Avancé pour progresser, Max pour tout débloquer.</p></div></div>
+      <div id="billingNotice"></div>
       <div class="plans" id="plansGrid"></div>
       <p class="plan-note">Abonnements sans engagement, renouvellement automatique mensuel. Résiliation en un clic depuis ton compte, effective à la fin de la période en cours.<br>
-        Prix TTC. Droit de rétractation de 14 jours applicable aux nouveaux abonnés particuliers (voir <a style="color:var(--lime);cursor:pointer;text-decoration:underline" onclick="openLegal('resiliation')">résiliation & remboursement</a>).</p>
+        Prix TTC. Paiement traité par Stripe ou PayPal. Droit de rétractation de 14 jours applicable aux nouveaux abonnés particuliers (voir <a style="color:var(--lime);cursor:pointer;text-decoration:underline" onclick="openLegal('resiliation')">résiliation & remboursement</a>).</p>
 
       <div class="sec-title"><h3><svg class="ic"><use href="#i-gift"/></svg> Utiliser un code parrain</h3></div>
       <div class="panel">
@@ -696,7 +743,7 @@ body.in-app #cookieBanner{bottom:88px}
             </div>
             <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
               <button class="btn btn-quiet btn-sm" onclick="logout()"><svg class="ic ic-sm"><use href="#i-logout"/></svg>Se déconnecter</button>
-              <button class="btn btn-danger btn-sm" onclick="resetData()"><svg class="ic ic-sm"><use href="#i-refresh"/></svg>Réinitialiser la démo</button>
+              <button class="btn btn-danger btn-sm" onclick="openDeleteAccount()"><svg class="ic ic-sm"><use href="#i-alert"/></svg>Supprimer mon compte</button>
             </div>
           </div>
         </div>
@@ -719,7 +766,7 @@ body.in-app #cookieBanner{bottom:88px}
   <div class="modal wide">
     <button class="close-x" onclick="closeLegal()"><svg class="ic ic-sm"><use href="#i-x"/></svg></button>
     <h3>Informations légales</h3>
-    <div class="sub">POUSSE. ENCORE. — prototype de démonstration. Textes indicatifs, non contractuels.</div>
+    <div class="sub">POUSSE. ENCORE. — informations légales et contractuelles.</div>
     <div class="legal-body">
       <nav class="legal-nav" id="legalNav"></nav>
       <div class="legal-content" id="legalContent"></div>
@@ -778,6 +825,34 @@ body.in-app #cookieBanner{bottom:88px}
   </div>
 </div>
 
+<!-- ============ CHOIX DU MOYEN DE PAIEMENT ============ -->
+<div id="payModal" class="overlay hidden">
+  <div class="modal" style="max-width:460px">
+    <button class="close-x" onclick="closePay()"><svg class="ic ic-sm"><use href="#i-x"/></svg></button>
+    <h3 id="payTitle">Souscrire</h3>
+    <div class="sub" id="paySub"></div>
+    <div id="payMethods" class="pay-methods"></div>
+    <p class="auth-hint" style="margin-top:16px">Abonnement mensuel sans engagement, résiliable à tout moment. Aucune coordonnée bancaire ne transite par nos serveurs : le paiement est traité par le prestataire choisi.</p>
+  </div>
+</div>
+
+<!-- ============ DELETE ACCOUNT ============ -->
+<div id="deleteModal" class="overlay hidden">
+  <div class="modal">
+    <button class="close-x" onclick="closeDeleteAccount()"><svg class="ic ic-sm"><use href="#i-x"/></svg></button>
+    <h3>Supprimer mon compte</h3>
+    <div class="sub">Cette action est définitive. Ton profil, tes séances, ta progression et ton code parrain seront effacés de la base de données.</div>
+    <div class="warn-line" style="margin-top:14px"><svg class="ic ic-sm"><use href="#i-alert"/></svg><span>Si un abonnement est actif, résilie-le d’abord depuis « Gérer l’abonnement » pour éviter tout prélèvement futur.</span></div>
+    <div class="field" style="margin-top:16px"><label>Confirme avec ton mot de passe</label>
+      <input id="deletePwd" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+    <div id="deleteError" class="auth-error hidden"></div>
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeDeleteAccount()">Annuler</button>
+      <button class="btn btn-danger" style="flex:1" id="deleteSubmit" onclick="confirmDeleteAccount()">Supprimer définitivement</button>
+    </div>
+  </div>
+</div>
+
 <!-- ============ CHALLENGE DETAIL ============ -->
 <div id="detailModal" class="overlay hidden">
   <div class="modal wide">
@@ -792,7 +867,7 @@ body.in-app #cookieBanner{bottom:88px}
     <div class="cam-title" id="camTitle">—<small id="camSubtitle">—</small></div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <div class="mode-switch">
-        <button id="modeSim" class="on" onclick="setCamMode('sim')"><svg class="ic"><use href="#i-play"/></svg>Simulation</button>
+        <button id="modeSim" class="on" onclick="setCamMode('sim')"><svg class="ic"><use href="#i-play"/></svg>Manuel</button>
         <button id="modeReal" onclick="setCamMode('real')"><svg class="ic"><use href="#i-camera"/></svg>Caméra</button>
       </div>
       <button class="btn btn-quiet btn-sm" onclick="stopSession(true)">Quitter</button>
@@ -804,7 +879,7 @@ body.in-app #cookieBanner{bottom:88px}
       <video id="camVideo" class="hidden" autoplay playsinline muted></video>
       <div class="cam-placeholder" id="camPlaceholder">
         <div class="big"><svg class="ic ic-xl"><use href="#i-play"/></svg></div>
-        Mode simulation actif.<br>Appuie sur les contrôles pour compter tes répétitions.<br>
+        Mode manuel actif.<br>Appuie sur les contrôles pour compter tes répétitions.<br>
         Bascule en <b style="color:var(--txt)">Caméra</b> pour activer l'appareil.
       </div>
       <div class="pose-flag" id="poseFlag">Posture OK</div>
@@ -816,7 +891,7 @@ body.in-app #cookieBanner{bottom:88px}
         <div id="camSteps"></div>
       </div>
       <div class="panel" id="simPanel">
-        <h4>Contrôles simulation</h4>
+        <h4>Contrôles manuels</h4>
         <div class="sim-pad">
           <button class="btn btn-primary" onclick="addRep(1)"><svg class="ic ic-sm"><use href="#i-plus"/></svg>1 pompe</button>
           <button class="btn btn-ghost" onclick="addRep(5)"><svg class="ic ic-sm"><use href="#i-plus"/></svg>5 pompes</button>
@@ -834,16 +909,60 @@ body.in-app #cookieBanner{bottom:88px}
   </div>
 </div>
 
+<div id="serverBanner" class="hidden"></div>
 <div id="toast"></div>
 
 <script>
 /* =========================================================
-   POUSSE. ENCORE. — prototype SaaS (vanilla JS)
+   POUSSE. ENCORE. — application (API serveur + cache local)
    ========================================================= */
-const LS = 'push365_state_v2';
+const LS = 'pousse_encore_cache_v1';
 const I = (n, cls='') => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 
-/* ---------- données ---------- */
+/* ---------- client API ---------- */
+let CFG = null;
+
+async function api(method, path, body) {
+  let res;
+  try {
+    res = await fetch(path, {
+      method,
+      credentials: 'same-origin',
+      headers: body !== undefined ? { 'Content-Type': 'application/json' } : {},
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    const err = new Error('Serveur injoignable. Vérifie que le backend tourne (npm start).');
+    err.status = 0;
+    err.offline = true;
+    throw err;
+  }
+  let data = null;
+  const text = await res.text();
+  try { data = text ? JSON.parse(text) : null; } catch { data = null; }
+  if (!res.ok) {
+    const err = new Error(data?.error?.message || `Erreur serveur (${res.status}).`);
+    err.status = res.status;
+    err.code = data?.error?.code;
+    err.details = data?.error?.details;
+    throw err;
+  }
+  return data;
+}
+
+function showServerBanner(message) {
+  const el = document.getElementById('serverBanner');
+  if (!el) return;
+  el.textContent = message;
+  el.classList.remove('hidden');
+  document.body.classList.add('has-banner');
+}
+function hideServerBanner() {
+  document.getElementById('serverBanner')?.classList.add('hidden');
+  document.body.classList.remove('has-banner');
+}
+
+/* ---------- panier de donnees statiques ---------- */
 const CHALLENGES = [
   { id:'c365', name:'365 Jours', tier:'base', icon:'calendar', kind:'365',
     desc:"Jour 1 = 1 pompe … Jour 365 = 365 pompes. Bascule à tout moment entre le mode Fragmenté et le mode Enchaîné.",
@@ -875,7 +994,7 @@ const CHALLENGES = [
 
 const PLANS = {
   base:   { name:'Base',    price:'0 €',    period:'pour toujours', icon:'user',
-    feats:['Challenge 365 Jours (Fragmenté / Enchaîné)','Challenge Débutant','Écran Face Caméra + simulation','Suivi de progression de base'],
+    feats:['Challenge 365 Jours (Fragmenté / Enchaîné)','Challenge Débutant','Écran Face Caméra + mode manuel','Suivi de progression de base'],
     no:['Niveaux Avancé & Confirmé','Mini Coach','Défis Pro','Catalogue étendu de variantes'] },
   avance: { name:'Avancé',  price:'9,99 €', period:'/ mois', icon:'rocket',
     feats:['Tout le Base inclus','Défi Niveau Avancé','Défi Niveau Confirmé','Mini Coach : historique & progression','Conseils posturaux ciblés'],
@@ -900,24 +1019,26 @@ const LEGAL = {
     <h4>2. Offres et prix</h4><ul><li><b>Base</b> : gratuit, accès aux challenges 365 Jours et Débutant.</li>
     <li><b>Avancé</b> : 9,99 € TTC / mois — niveaux Avancé et Confirmé, Mini Coach.</li>
     <li><b>Max</b> : 19,99 € TTC / mois — offre Avancé, 3 défis Pro, catalogue de variantes et parrainage.</li></ul>
-    <p>Les prix sont affichés TTC. Le paiement est effectué par carte bancaire via un prestataire sécurisé.</p>
+    <p>Les prix sont affichés TTC. Le paiement est traité par Stripe (carte bancaire) ou par PayPal, selon le moyen choisi. Tes coordonnées bancaires sont saisies sur les pages sécurisées du prestataire et ne transitent jamais par nos serveurs.</p>
     <h4>3. Durée et renouvellement</h4><p>Les abonnements sont souscrits sans engagement de durée et se renouvellent automatiquement chaque mois à la date anniversaire, jusqu'à résiliation.</p>
     <h4>4. Résiliation</h4><p>La résiliation est disponible à tout moment depuis l'espace Compte, rubrique « Gérer l'abonnement ». Elle prend effet à la fin de la période déjà payée ; aucun prélèvement ultérieur n'est effectué.</p>
     <h4>5. Droit de rétractation</h4><p>Conformément aux articles L.221-18 et suivants du Code de la consommation, le consommateur dispose de 14 jours à compter de la souscription pour exercer son droit de rétractation, sans justification.</p>
-    <p>Pour un contenu numérique fourni immédiatement, ce droit peut être exercé dans ce délai ; l'accès est alors interrompu et le remboursement effectué sous 14 jours.</p>
+    <p>La demande s'effectue directement depuis « Gérer l'abonnement → Demander un remboursement ». Le remboursement est déclenché sur le moyen de paiement d'origine et l'accès payant est interrompu.</p>
     <h4>6. Obligations de l'utilisateur</h4><p>L'utilisateur s'engage à pratiquer dans des conditions de sécurité adaptées à son état de santé et à consulter un professionnel en cas de doute. Le service ne constitue pas un avis médical.</p>
-    <div class="note">Prototype de démonstration : ces textes sont indicatifs et ne constituent pas un engagement contractuel réel.</div>`},
+    <p>Si l'utilisateur est mineur, la souscription d'une offre payante suppose l'accord de son représentant légal, qui peut demander la résiliation et le remboursement dans les mêmes conditions.</p>
+    <div class="note">Les comptes, la progression et les abonnements sont enregistrés sur le serveur du service. Les paiements sont exécutés par Stripe ou PayPal.</div>`},
   confidentialite:{ label:'Confidentialité', title:'Politique de confidentialité', html:`
-    <h4>Données collectées</h4><ul><li>Identité et coordonnées (email, téléphone) pour la création de compte.</li>
+    <h4>Données collectées</h4><ul><li>Identité et coordonnées (email, téléphone facultatif) pour la création de compte.</li>
     <li>Données d'usage : séances, répétitions, défis complétés, historique.</li>
+    <li>Données de facturation : identifiant client de facturation (Stripe ou PayPal), statut d'abonnement. Les numéros de carte ne sont jamais stockés par nos serveurs.</li>
     <li>Données techniques : type d'appareil, journaux de connexion.</li></ul>
     <h4>Finalités et bases légales</h4><ul><li>Fourniture du service (exécution du contrat).</li>
     <li>Amélioration du produit et mesure d'audience (consentement).</li>
     <li>Communications marketing et parrainage (consentement, retirable à tout moment).</li></ul>
-    <h4>Vidéo et caméra</h4><p>L'accès à la caméra est facultatif et déclenché uniquement par l'utilisateur. Dans ce prototype, le flux vidéo reste local : aucune image n'est transmise ni stockée sur un serveur.</p>
-    <h4>Durée de conservation</h4><p>Données de compte conservées pendant la durée de l'abonnement, puis 12 mois pour des raisons comptables et légales. Les données de séance sont supprimables à tout moment.</p>
+    <h4>Vidéo et caméra</h4><p>L'accès à la caméra est facultatif et déclenché uniquement par l'utilisateur. Le flux vidéo reste local dans le navigateur : aucune image n'est transmise ni stockée sur le serveur.</p>
+    <h4>Durée de conservation</h4><p>Données de compte conservées pendant la durée de l'abonnement, puis 12 mois pour des raisons comptables et légales. Les données de séance sont supprimables à tout moment, et la suppression du compte efface l'ensemble des données associées.</p>
     <h4>Tes droits</h4><p>Accès, rectification, effacement, limitation, opposition et portabilité : demande à privacy@pousse-encore.example. Réclamation possible auprès de la CNIL.</p>
-    <div class="note">Aucune donnée réelle n'est collectée dans cette démonstration : tout est stocké localement dans ton navigateur.</div>`},
+    <div class="note">Les données de compte et de progression sont stockées dans la base de données du service. Aucune donnée de carte bancaire n'est conservée sur nos serveurs.</div>`},
   cookies:{ label:'Cookies', title:'Cookies & traceurs', html:`
     <h4>Ce que nous utilisons</h4><ul><li><b>Essentiels</b> : session, sécurité, mémorisation des préférences. Ils ne nécessitent pas de consentement.</li>
     <li><b>Mesure d'audience</b> : statistiques agrégées pour améliorer les parcours.</li>
@@ -929,9 +1050,9 @@ const LEGAL = {
   mentions:{ label:'Mentions légales', title:'Mentions légales', html:`
     <h4>Éditeur</h4><p>Pousse Encore SAS — 12 rue de l'Effort, 75011 Paris, France.<br>Capital social : 10 000 € — RCS Paris 000 000 000 — TVA : FR00000000000.<br>Contact : hello@pousse-encore.example</p>
     <h4>Directeur de la publication</h4><p>Le représentant légal de Pousse Encore SAS.</p>
-    <h4>Hébergement</h4><p>Hébergeur : Example Cloud SAS — 8 avenue du Datacenter, 69000 Lyon.<br>Les données de démonstration restent dans le navigateur de l'utilisateur.</p>
+    <h4>Hébergement</h4><p>Hébergeur : Example Cloud SAS — 8 avenue du Datacenter, 69000 Lyon.<br>Les données de compte, de progression et de facturation sont hébergées sur les serveurs du service.</p>
     <h4>Propriété intellectuelle</h4><p>Les marques, textes, interfaces et éléments graphiques sont la propriété de Pousse Encore SAS. Toute reproduction non autorisée est interdite.</p>
-    <div class="note">Coordonnées fictives, utilisées uniquement pour ce prototype.</div>`},
+    <div class="note">Coordonnées à compléter avec les informations réelles de la société avant mise en production.</div>`},
   resiliation:{ label:'Résiliation', title:'Résiliation & remboursement', html:`
     <h4>Résilier en un clic</h4><p>Depuis l'espace <b>Compte → Gérer l'abonnement</b>, clique sur « Résilier l'abonnement ». La résiliation prend effet à la fin de la période en cours : l'accès reste actif jusqu'à cette date, sans nouveau prélèvement.</p>
     <h4>Remboursement — droit de rétractation</h4><p>Tu disposes de <b>14 jours</b> à compter de la souscription pour demander un remboursement intégral, sans justification, conformément au Code de la consommation.</p>
@@ -939,8 +1060,8 @@ const LEGAL = {
     <h4>Cas particuliers</h4><ul><li>Double prélèvement ou erreur de facturation : remboursement intégral après vérification.</li>
     <li>Offre non conforme ou indisponibilité prolongée : remboursement au prorata.</li>
     <li>Récompense de parrainage en cas de remboursement du filleul : la récompense Max est révoquée.</li></ul>
-    <h4>Comment demander</h4><p>Depuis <b>Gérer l'abonnement → Demander un remboursement</b>, ou par email à billing@pousse-encore.example. Traitement sous 14 jours ouvrés sur le moyen de paiement d'origine.</p>
-    <div class="note">Prototype : les actions sont simulées, aucun paiement réel n'est effectué.</div>`}
+    <h4>Comment demander</h4><p>Depuis <b>Gérer l'abonnement → Demander un remboursement</b>, ou par email à billing@pousse-encore.example. Le remboursement est déclenché immédiatement via Stripe ou PayPal et apparaît sous 5 à 10 jours ouvrés sur le moyen de paiement d'origine.</p>
+    <div class="note">Les demandes de rétractation sont traitées automatiquement par le serveur et remboursées via Stripe ou PayPal.</div>`}
 };
 
 /* ---------- état ---------- */
@@ -948,13 +1069,57 @@ const DEF_STATE = () => ({
   user:null, plan:'base', obDone:false,
   day:1, dayDone:[], mode365:'fragmente', series365:3, beginnerType:'diamant',
   progress:{}, sessions:[], tipIndex:0,
-  refCode:'MAX-'+Math.random().toString(36).slice(2,8).toUpperCase(),
-  refUsed:false, refEarned:false, refConversions:0, sponsorApplied:null,
+  referral:{ code:'', conversions:0, pending:0, earned:false, used:false, sponsorApplied:null, sponsorStatus:null },
+  refCode:'', refUsed:false, refEarned:false, refConversions:0, refPending:0, sponsorApplied:null,
   consent:null, subscription:null, filter:'all'
 });
-let S = load();
-function load(){ try{ const r=localStorage.getItem(LS); return r?Object.assign(DEF_STATE(),JSON.parse(r)):DEF_STATE(); }catch(e){ return DEF_STATE(); } }
-function save(){ try{ localStorage.setItem(LS,JSON.stringify(S)); }catch(e){} }
+
+let S = (() => {
+  try { const r = localStorage.getItem(LS); return r ? Object.assign(DEF_STATE(), JSON.parse(r)) : DEF_STATE(); }
+  catch { return DEF_STATE(); }
+})();
+
+/* L'etat fait autorite cote serveur : le client ne fait que le mettre en cache. */
+function applyState(st) {
+  if (!st) return;
+  const ref = st.referral || {};
+  S = Object.assign(DEF_STATE(), st, {
+    user: st.user || S.user,
+    plan: st.plan || 'base',
+    obDone: Boolean(st.obDone),
+    referral: ref,
+    refCode: ref.code || '',
+    refUsed: Boolean(ref.used),
+    refEarned: Boolean(ref.earned),
+    refConversions: ref.conversions || 0,
+    refPending: ref.pending || 0,
+    sponsorApplied: ref.sponsorApplied || null,
+    subscription: st.subscription || null,
+    consent: st.consent || S.consent || null,
+  });
+  try { localStorage.setItem(LS, JSON.stringify(S)); } catch {}
+  renderAll();
+}
+
+let saveTimer = null;
+function save(immediate) {
+  try { localStorage.setItem(LS, JSON.stringify(S)); } catch {}
+  if (!S.user || !S.user.id) return;
+  const payload = {
+    mode365: S.mode365,
+    series365: S.series365,
+    beginnerType: S.beginnerType,
+    filter: S.filter,
+    tipIndex: S.tipIndex,
+    obDone: Boolean(S.obDone),
+  };
+  const send = () => api('PATCH', '/api/state', payload).catch((err) => {
+    if (err.status === 401) showServerBanner('Session expirée — reconnecte-toi pour continuer.');
+  });
+  clearTimeout(saveTimer);
+  if (immediate) { send(); return; }
+  saveTimer = setTimeout(send, 450);
+}
 function planRank(p){ return p==='max'?2:p==='avance'?1:0; }
 function canAccess(tier){ return planRank(S.plan)>=planRank(tier); }
 
@@ -966,50 +1131,130 @@ function toast(msg,type){ const t=document.getElementById('toast'); t.innerHTML=
 function show(id){ ['screen-landing','screen-onboarding','screen-app'].forEach(s=>document.getElementById(s).classList.add('hidden'));
   document.getElementById(id).classList.remove('hidden'); document.body.classList.toggle('in-app',id==='screen-app'); window.scrollTo(0,0); }
 
+let authModeName = 'signup';
 function openAuth(kind){
+  authModeName = kind === 'login' ? 'login' : 'signup';
   document.getElementById('authModal').classList.remove('hidden');
-  document.getElementById('authTitle').textContent = kind==='login'?'Se connecter':'Créer un compte';
-  document.getElementById('authSub').textContent = kind==='login'?'Content de te revoir.':'Rejoins le challenge 365 dès maintenant.';
-  authMode('email');
+  authMode(authModeName);
 }
 function closeAuth(){ document.getElementById('authModal').classList.add('hidden'); }
-function authMode(m){
-  document.querySelectorAll('.auth-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
-  const p=document.getElementById('authPane');
-  if(m==='email') p.innerHTML=`
-    <div class="field"><label>Adresse email</label><input id="aMail" type="email" placeholder="toi@email.com"></div>
-    <button class="btn btn-primary btn-block" onclick="doAuth('Email')">Continuer par email ${I('chevron','ic-sm')}</button>
-    <div class="divider">démo</div>
-    <p style="font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6">Un lien de connexion simulé serait envoyé à cette adresse.</p>`;
-  else if(m==='google') p.innerHTML=`
-    <button class="btn btn-block" style="background:#fff;color:#111;padding:14px;font-weight:700" onclick="doAuth('Google')">Continuer avec Google</button>
-    <div class="divider">démo</div>
-    <p style="font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6">Aucune connexion réelle : le prototype simule l'authentification.</p>`;
-  else if(m==='call') p.innerHTML=`
-    <div class="field"><label>Numéro de téléphone</label><input id="aPhone" type="tel" placeholder="+33 6 12 34 56 78"></div>
-    <button class="btn btn-primary btn-block" onclick="doAuth('Appel')">Recevoir un code par appel ${I('chevron','ic-sm')}</button>
-    <div class="divider">démo</div>
-    <p style="font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6">Le code de vérification simulé est accepté automatiquement.</p>`;
-  else p.innerHTML=`
-    <div class="field"><label>Identifiant</label><input id="aId" placeholder="pseudo ou email"></div>
-    <div class="field"><label>Mot de passe</label><input id="aPwd" type="password" placeholder="••••••••"></div>
-    <button class="btn btn-primary btn-block" onclick="doAuth('ID + Mot de passe')">Se connecter ${I('chevron','ic-sm')}</button>
-    <div style="text-align:center;margin-top:14px"><a style="font-size:11.5px;color:var(--muted);cursor:pointer" onclick="toast('Lien de réinitialisation envoyé (démo).','info')">Mot de passe oublié ?</a></div>`;
+
+function setAuthError(message) {
+  const el = document.getElementById('authError');
+  if (!el) return;
+  if (!message) {
+    el.classList.add('hidden');
+    el.innerHTML = '';
+    return;
+  }
+  el.innerHTML = `${I('alert','ic-sm')}<span></span>`;
+  el.querySelector('span').textContent = message;
+  el.classList.remove('hidden');
 }
-function doAuth(method){
-  const mail=document.getElementById('aMail')?.value||document.getElementById('aId')?.value||'';
-  const phone=document.getElementById('aPhone')?.value||'';
-  const name = mail.split('@')[0] || (phone?phone.slice(-9):'Athlète');
-  S.user={name:name.charAt(0).toUpperCase()+name.slice(1), mail:mail||phone||'demo@pousse-encore.app', method};
-  save(); closeAuth();
-  if(!S.obDone) startOnboarding(); else enterApp();
-  toast('Connexion réussie — bienvenue '+S.user.name+'.');
+
+function authMode(m){
+  authModeName = m;
+  document.querySelectorAll('.auth-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  document.getElementById('authTitle').textContent = m==='login'?'Se connecter':'Créer un compte';
+  document.getElementById('authSub').textContent = m==='login'
+    ? 'Retrouve tes défis et ta progression.'
+    : 'Rejoins le challenge 365 dès maintenant.';
+  const p=document.getElementById('authPane');
+  const gReady = Boolean(CFG?.auth?.google);
+  const aReady = Boolean(CFG?.auth?.apple);
+  const oauthBlock = `
+    <div class="oauth-row">
+      <button type="button" class="btn-oauth btn-google ${gReady?'':'is-off'}" onclick="oauthStart('google')">
+        ${I('google')}Continuer avec Google</button>
+      <button type="button" class="btn-oauth btn-apple ${aReady?'':'is-off'}" onclick="oauthStart('apple')">
+        ${I('apple')}Continuer avec Apple</button>
+    </div>
+    ${gReady&&aReady?'':`<div class="oauth-hint">Disponible dès que les identifiants OAuth Google / Apple sont renseignés dans le fichier <code>.env</code>.</div>`}
+    <div class="oauth-sep">ou par email</div>`;
+  if(m==='login') p.innerHTML=`
+    ${oauthBlock}
+    <div class="field"><label for="aMail">Adresse email</label>
+      <input id="aMail" type="email" autocomplete="email" inputmode="email" placeholder="toi@email.com"></div>
+    <div class="field"><label for="aPwd">Mot de passe</label>
+      <input id="aPwd" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+    <div id="authError" class="auth-error hidden"></div>
+    <button class="btn btn-primary btn-block" id="authSubmit" onclick="doAuth('login')">Se connecter ${I('chevron','ic-sm')}</button>
+    <p class="auth-hint" style="text-align:center;margin-top:14px">Mot de passe oublié ? Écris à
+      <a href="mailto:support@pousse-encore.example" style="color:var(--lime)">support@pousse-encore.example</a>.</p>`;
+  else p.innerHTML=`
+    ${oauthBlock}
+    <div class="field"><label for="aName">Prénom</label>
+      <input id="aName" autocomplete="given-name" maxlength="60" placeholder="Alex"></div>
+    <div class="field"><label for="aMail">Adresse email</label>
+      <input id="aMail" type="email" autocomplete="email" inputmode="email" placeholder="toi@email.com"></div>
+    <div class="field"><label for="aPwd">Mot de passe</label>
+      <input id="aPwd" type="password" autocomplete="new-password" placeholder="••••••••">
+      <div class="auth-hint">10 caractères minimum, avec au moins une lettre et un chiffre.</div></div>
+    <label class="terms-check"><input type="checkbox" id="aTerms">
+      <span>J’accepte les <a onclick="event.preventDefault();openLegal('cgv')">CGV</a> et la
+      <a onclick="event.preventDefault();openLegal('confidentialite')">politique de confidentialité</a>, et je comprends que mes données sont stockées sur le serveur du service.</span></label>
+    <div id="authError" class="auth-error hidden"></div>
+    <button class="btn btn-primary btn-block" id="authSubmit" onclick="doAuth('signup')">Créer mon compte ${I('chevron','ic-sm')}</button>`;
+  setTimeout(()=>document.getElementById(m==='login'?'aMail':'aName')?.focus(), 30);
+}
+
+function oauthStart(provider){
+  const ready = Boolean(CFG?.auth?.[provider]);
+  if (!ready) {
+    const missing = provider === 'google'
+      ? 'Ajoute GOOGLE_CLIENT_ID et GOOGLE_CLIENT_SECRET dans le fichier .env.'
+      : 'Ajoute APPLE_CLIENT_ID, APPLE_TEAM_ID, APPLE_KEY_ID et APPLE_PRIVATE_KEY dans le fichier .env.';
+    toast(`Connexion ${provider==='google'?'Google':'Apple'} non configurée. ${missing}`, 'err');
+    return;
+  }
+  window.location.assign(`/api/auth/${provider}/start`);
+}
+
+async function doAuth(mode){
+  const mail = (document.getElementById('aMail')?.value || '').trim();
+  const pwd = document.getElementById('aPwd')?.value || '';
+  const name = (document.getElementById('aName')?.value || '').trim();
+  const terms = document.getElementById('aTerms')?.checked;
+  setAuthError('');
+
+  if (!mail || !pwd) return setAuthError('Renseigne ton email et ton mot de passe.');
+  if (mode === 'signup' && name.length < 2) return setAuthError('Indique un prénom (2 caractères minimum).');
+  if (mode === 'signup' && !terms) return setAuthError('Tu dois accepter les CGV et la politique de confidentialité.');
+
+  const btn = document.getElementById('authSubmit');
+  const original = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Traitement…';
+
+  try {
+    const data = await api(
+      'POST',
+      mode === 'signup' ? '/api/auth/register' : '/api/auth/login',
+      mode === 'signup'
+        ? { email: mail, password: pwd, name, acceptTerms: true }
+        : { email: mail, password: pwd }
+    );
+    hideServerBanner();
+    applyState(data.state);
+    closeAuth();
+    if (!data.state.obDone) startOnboarding(); else enterApp();
+    toast(`Bienvenue ${data.state.user.name} !`);
+    const localConsent = readLocalConsent();
+    if (localConsent && !data.state.consent) {
+      api('POST', '/api/consent', localConsent).catch(()=>{});
+    }
+    if (new URLSearchParams(location.search).get('next') === 'offres') switchTab('offres');
+  } catch (err) {
+    setAuthError(err.message);
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = original; }
+  }
 }
 
 /* ---------- onboarding ---------- */
 const OB=[
  {i:'calendar',t:'365 jours, 365 défis',p:'Jour 1 = 1 pompe, jour 365 = 365 pompes. Choisis chaque jour ton mode : Fragmenté (séries réparties) ou Enchaîné (tout d\'un bloc).'},
- {i:'camera',t:'Réalisation face caméra',p:'Lance ta séance sur l\'écran Face Caméra : caméra réelle de l\'appareil, ou mode simulation interactif pour tester comptage, variantes et validation.'},
+ {i:'camera',t:'Réalisation face caméra',p:'Lance ta séance sur l\'écran Face Caméra : caméra réelle de l\'appareil, ou mode manuel pour compter tes répétitions et valider tes variantes.'},
  {i:'activity',t:'Mini Coach & niveaux',p:'L\'offre Avancé ajoute les niveaux Avancé et Confirmé, plus un Mini Coach : historique, progression et conseils posturaux ciblés.'},
  {i:'crown',t:'Défis Pro & parrainage',p:'L\'offre Max débloque 3 défis Pro avec toutes les variantes obligatoires, et le parrainage : un filleul Avancé = ton Max offert.'}
 ];
@@ -1053,9 +1298,9 @@ function renderFocus(){
     <div>
       <div class="eyebrow">Focus du jour</div>
       <div class="focus-day"><b>J${S.day}</b><span>sur 365</span></div>
-      <h3>${S.mode365==='fragmente'?'Volume réparti en '+effSeries()+' séries':'Volume enchaîné d\'un bloc'}</h3>
+      <h3>${S.mode365==='fragmente'?'Volume réparti en '+effSeries()+(effSeries()>1?' séries':' série'):'Volume enchaîné d\'un bloc'}</h3>
       <p class="fdesc">${S.mode365==='fragmente'
-        ? 'Répartis les '+S.day+' pompes du jour sur '+effSeries()+' séries. Tu peux ajuster le découpage à tout moment.'
+        ? 'Répartis les '+S.day+' pompes du jour sur '+effSeries()+(effSeries()>1?' séries':' série')+'. Tu peux ajuster le découpage à tout moment.'
         : 'Réalise les '+S.day+' pompes du jour sans fractionner. Le mode est modifiable à tout moment.'}</p>
       <div class="seg" role="group" aria-label="Mode du jour">
         <button class="${S.mode365==='fragmente'?'on':''}" onclick="setMode365('fragmente')">${I('layers')}Fragmenté</button>
@@ -1068,7 +1313,7 @@ function renderFocus(){
     <div class="focus-right">
       <div class="ring" style="--p:${p}"><div class="ring-in"><b>${p}%</b><span>Année</span></div></div>
       <button class="btn btn-primary" onclick="openDetail('c365')">${I('camera','ic-sm')}Lancer la séance</button>
-      <div class="focus-note">${I('clock')}${S.day} pompes · ${S.mode365==='fragmente'?effSeries()+' séries':'1 série'}</div>
+      <div class="focus-note">${I('clock')}${S.day} pompes · ${S.mode365==='fragmente'?effSeries()+(effSeries()>1?' séries':' série'):'1 série'}</div>
     </div>
   </div>`;
 }
@@ -1141,95 +1386,258 @@ function coachTip(d){ S.tipIndex=(S.tipIndex+d+TIPS.length)%TIPS.length; save();
 
 /* ---------- referral ---------- */
 function renderReferral(){
-  document.getElementById('refCode').value=S.refCode;
+  const code = S.refCode || '—';
+  document.getElementById('refCode').value = code;
+  const pending = S.refPending || 0;
   document.getElementById('refStatus').innerHTML=`
     <div class="s"><b>${S.plan==='max'?'Éligible':'Non'}</b><span>Parrain en offre Max</span></div>
-    <div class="s"><b>${S.refConversions}</b><span>Filleul converti</span></div>
-    <div class="s"><b>${S.refEarned?'Max':'—'}</b><span>Récompense obtenue</span></div>
-    <div class="s"><b>${S.refUsed?'Consommé':'Disponible'}</b><span>Statut du code</span></div>`;
+    <div class="s"><b>${S.refConversions||0}</b><span>Filleuls convertis</span></div>
+    <div class="s"><b>${pending}</b><span>En attente de paiement</span></div>
+    <div class="s"><b>${S.refEarned?'Max offert':'—'}</b><span>Récompense obtenue</span></div>`;
+  const msg = document.getElementById('sponsorMsg');
+  if (msg && S.sponsorApplied) {
+    msg.innerHTML = `<span style="color:var(--lime)">Code ${S.sponsorApplied} enregistré. Il s’appliquera à ta prochaine souscription Avancé.</span>`;
+  }
 }
 function copyCode(){ navigator.clipboard?.writeText(S.refCode); toast('Code copié : '+S.refCode); }
-function simulateFilleul(){
-  if(S.refUsed){ toast('Anti-abus : ce code a déjà été utilisé par un filleul.','err'); return; }
-  if(S.plan!=='max'){ toast('Règle : seul un parrain en offre Max est éligible à la récompense.','err'); return; }
-  S.refUsed=true; S.refConversions++; S.refEarned=true; save(); renderReferral();
-  toast('Paiement Avancé validé par le filleul — ton abonnement Max est offert.');
+function shareCode(){
+  const text = `Rejoins-moi sur POUSSE. ENCORE. et utilise mon code ${S.refCode} en souscrivant l’offre Avancé.`;
+  if (navigator.share) {
+    navigator.share({ title: 'POUSSE. ENCORE.', text }).catch(()=>{});
+  } else {
+    navigator.clipboard?.writeText(text);
+    toast('Message copié dans le presse-papiers.');
+  }
 }
-function simulateFilleulAbuse(){
-  toast('Anti-abus : code déjà consommé, comptes liés ou paiement non validé — récompense bloquée.','err');
-}
-function applySponsorCode(){
-  const v=document.getElementById('sponsorInput').value.trim().toUpperCase();
-  const msg=document.getElementById('sponsorMsg');
-  if(!v){ msg.innerHTML='<span style="color:var(--red)">Entre un code valide.</span>'; return; }
-  if(v===S.refCode){ msg.innerHTML='<span style="color:var(--red)">Tu ne peux pas parrainer toi-même.</span>'; return; }
-  S.sponsorApplied=v; save();
-  msg.innerHTML=`<span style="color:var(--lime)">Code ${v} enregistré. Il sera appliqué à ta prochaine souscription Avancé.</span>`;
-  toast('Code parrain appliqué.');
+async function applySponsorCode(){
+  const input = document.getElementById('sponsorInput');
+  const msg = document.getElementById('sponsorMsg');
+  const value = (input?.value || '').trim().toUpperCase();
+  if (!value) { msg.innerHTML = '<span style="color:var(--red)">Entre un code valide.</span>'; return; }
+  msg.innerHTML = '<span style="color:var(--muted)">Vérification…</span>';
+  try {
+    const result = await api('POST', '/api/referral/apply', { code: value });
+    applyState(result.state);
+    msg.innerHTML = `<span style="color:var(--lime)">Code ${result.code} enregistré. Il sera pris en compte à ta prochaine souscription Avancé${result.sponsorPlan === 'max' ? ' (parrain éligible Max)' : ''}.</span>`;
+    toast('Code parrain appliqué.');
+  } catch (err) {
+    msg.innerHTML = `<span style="color:var(--red)">${err.message}</span>`;
+  }
 }
 
 /* ---------- plans ---------- */
 function renderPlans(){
   document.getElementById('plansGrid').innerHTML=Object.entries(PLANS).map(([k,p])=>{
     const cur=S.plan===k, hot=k==='max';
+    const cta = cur
+      ? `<div class="current">${I('check','ic-sm')}Offre actuelle</div>`
+      : k==='base'
+        ? `<button class="btn btn-ghost btn-block" onclick="subscribe('base')">Revenir en Base</button>`
+        : `<button class="btn ${hot?'btn-primary':'btn-ghost'} btn-block" onclick="subscribe('${k}')">Souscrire ${p.name}</button>`;
     return `<div class="plan ${hot?'hot':''}">
       ${hot?'<div class="ribbon">Parrainage : Max offert</div>':''}
       <div class="pname">${I(p.icon,'ic-lg')}${p.name}</div>
       <div class="price">${p.price}<small>${p.period}</small></div>
       <ul>${p.feats.map(f=>`<li>${I('check')}${f}</li>`).join('')}${p.no.map(f=>`<li class="no">${I('x')}${f}</li>`).join('')}</ul>
-      ${cur?`<div class="current">${I('check','ic-sm')}Offre actuelle</div>`
-        :`<button class="btn ${hot?'btn-primary':'btn-ghost'} btn-block" onclick="subscribe('${k}')">${k==='base'?'Revenir en Base':'Souscrire '+p.name}</button>`}
+      ${cta}
     </div>`;}).join('');
+  renderBillingNotice();
 }
-function subscribe(k){
-  if(k==='base'){ S.plan='base'; S.subscription=null; save(); renderAll(); toast('Tu es maintenant sur l\'offre Base.'); return; }
-  const wasMax=S.plan==='max';
-  S.plan=k;
-  S.subscription={plan:k, startedAt:new Date().toISOString(), status:'active', cancelledAt:null, endDate:null, refundRequested:false, refundStatus:null};
-  if(k==='avance' && S.sponsorApplied){
-    S.sponsorApplied=null; save(); renderAll();
-    toast(wasMax?'Souscription Avancé validée — ton parrain Max recevra son Max offert.':'Offre Avancé activée. Récompense parrain en attente de validation.');
+
+function renderBillingNotice(){
+  const box = document.getElementById('billingNotice');
+  if (!box) return;
+  if (!CFG) { box.innerHTML = ''; return; }
+  const stripeOk = Boolean(CFG.billing?.stripeConfigured);
+  const paypalOk = Boolean(CFG.paypal?.configured);
+  if (stripeOk && paypalOk) {
+    box.innerHTML = `<div class="notice">${I('shield')}<span>Paiement sécurisé par Stripe (carte) ou PayPal. Aucune coordonnée bancaire ne transite par nos serveurs.</span></div>`;
+  } else if (stripeOk || paypalOk) {
+    const name = stripeOk ? 'Stripe' : 'PayPal';
+    box.innerHTML = `<div class="notice">${I('shield')}<span>Paiement sécurisé par ${name}. Aucune coordonnée bancaire ne transite par nos serveurs.</span></div>`;
+  } else if (CFG.billing.sandboxEnabled) {
+    box.innerHTML = `<div class="notice warn">${I('alert')}<span><b>Caisse d’essai active.</b> Aucune carte n’est demandée et aucun débit n’a lieu. Renseigne <code>STRIPE_SECRET_KEY</code> ou <code>PAYPAL_CLIENT_ID</code> dans le fichier <code>.env</code> pour encaisser de vrais paiements.</span></div>`;
+  } else {
+    box.innerHTML = `<div class="notice warn">${I('alert')}<span><b>Paiement non configuré.</b> Renseigne <code>STRIPE_SECRET_KEY</code> ou les clés PayPal dans le fichier <code>.env</code> pour activer les abonnements.</span></div>`;
+  }
+}
+
+let payPlan = null;
+
+function subscribe(plan){
+  if (!S.user) { openAuth('signup'); return; }
+  if (S.user?.founder) { toast('Tu es fondateur : l’offre Max t’est offerte à vie, aucun paiement nécessaire.','info'); return; }
+  if (plan === 'base') {
+    toast('Pour repasser en Base, résilie ton abonnement depuis Compte → Gérer l’abonnement.', 'info');
     return;
   }
-  save(); renderAll();
-  toast(k==='max'?'Offre Max activée — défis Pro débloqués.':'Offre Avancé activée — niveaux et Mini Coach débloqués.');
+  openPay(plan);
+}
+
+function openPay(plan){
+  payPlan = plan;
+  const p = PLANS[plan];
+  const stripeOk = Boolean(CFG?.billing?.stripeConfigured);
+  const paypalOk = Boolean(CFG?.paypal?.configured);
+  const sandbox = Boolean(CFG?.billing?.sandboxEnabled);
+  document.getElementById('payTitle').textContent = `Souscrire ${p.name}`;
+  document.getElementById('paySub').textContent = `${p.price} ${p.period} · sans engagement, résiliable à tout moment.`;
+  const box = document.getElementById('payMethods');
+  const methods = [];
+  if (stripeOk) {
+    methods.push(`<button type="button" class="pay-btn" onclick="payWith('stripe')">
+      <span class="pay-ic pay-stripe">${I('shield')}</span>
+      <span class="pay-tx"><b>Payer par carte</b><span>Stripe · CB, Apple Pay, Google Pay</span></span>
+      ${I('chevron','ic-sm')}</button>`);
+  }
+  if (paypalOk) {
+    methods.push(`<button type="button" class="pay-btn" onclick="payWith('paypal')">
+      <span class="pay-ic pay-paypal">P</span>
+      <span class="pay-tx"><b>Payer avec PayPal</b><span>Solde PayPal ou carte enregistrée</span></span>
+      ${I('chevron','ic-sm')}</button>`);
+  }
+  if (!stripeOk && !paypalOk && sandbox) {
+    methods.push(`<button type="button" class="pay-btn" onclick="payWith('sandbox')">
+      <span class="pay-ic pay-test">${I('bolt','ic-sm')}</span>
+      <span class="pay-tx"><b>Continuer en mode test</b><span>Aucun débit · caisse d’essai</span></span>
+      ${I('chevron','ic-sm')}</button>`);
+  }
+  if (!methods.length) {
+    methods.push(`<div class="auth-error">Aucun moyen de paiement n’est configuré pour le moment.</div>`);
+  }
+  box.innerHTML = methods.join('');
+  document.getElementById('payModal').classList.remove('hidden');
+}
+
+function closePay(){
+  document.getElementById('payModal').classList.add('hidden');
+  payPlan = null;
+}
+
+async function payWith(provider){
+  if (!payPlan) return;
+  const plan = payPlan;
+  const buttons = [...document.querySelectorAll('#payMethods .pay-btn')];
+  const labels = buttons.map((b) => b.innerHTML);
+  buttons.forEach((b) => { b.disabled = true; });
+  document.querySelectorAll('#payMethods .pay-btn').forEach((b) => {
+    if (b.getAttribute('onclick')?.includes(provider)) {
+      b.innerHTML = `<span class="pay-tx"><b><span class="spinner"></span>Redirection…</b></span>`;
+    }
+  });
+  try {
+    const body = provider === 'paypal' ? { plan, provider: 'paypal' } : { plan };
+    const res = await api('POST', '/api/billing/checkout', body);
+    if (!res.url) throw new Error('Lien de paiement indisponible.');
+    window.location.assign(res.url);
+  } catch (err) {
+    buttons.forEach((b, i) => { b.disabled = false; b.innerHTML = labels[i]; });
+    toast(err.message, 'err');
+  }
 }
 
 /* ---------- account ---------- */
 function fmtDate(d){ return new Date(d).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'}); }
-function addMonth(iso){ const d=new Date(iso); d.setMonth(d.getMonth()+1); return d; }
 
 function renderAccount(){
-  const u=S.user||{name:'Démo',mail:'demo@pousse-encore.app',method:'Email'};
+  const u=S.user||{name:'—',mail:'—',method:'Email'};
   document.getElementById('acctName').textContent=u.name;
   document.getElementById('acctMail').textContent=u.mail;
-  document.getElementById('acctMethod').textContent=u.method;
+  document.getElementById('acctMethod').textContent = u.oauthProviders?.length
+    ? `${u.oauthProviders.map(p=>p==='google'?'Google':'Apple').join(' + ')}${u.hasPassword?' + email':''}`
+    : 'Email + mot de passe';
   document.getElementById('acctAvatar').textContent=(u.name[0]||'U').toUpperCase();
   document.getElementById('acctPlan').textContent=PLANS[S.plan].name;
-  document.getElementById('acctCode').textContent=S.refCode;
+  document.getElementById('acctCode').textContent=S.refCode||'—';
   document.getElementById('acctSessions').textContent=S.sessions.length;
   document.getElementById('acctReps').textContent=S.sessions.reduce((a,s)=>a+s.reps,0);
   document.getElementById('acctDay').textContent='Jour '+S.day;
   document.getElementById('acctDone').textContent=Object.values(S.progress).filter(p=>p.done).length;
 
   const sub=S.subscription;
-  document.getElementById('subPlan').textContent = S.plan==='base' ? 'Base — gratuit' : PLANS[S.plan].name+' — '+PLANS[S.plan].price+' / mois';
+  const founder = sub?.status==='founder' || Boolean(u.founder);
+  document.getElementById('subPlan').textContent = founder
+    ? 'Max — offert à vie (fondateur)'
+    : S.plan==='base'
+      ? 'Base — gratuit'
+      : `${PLANS[S.plan].name} — ${PLANS[S.plan].price} / mois${sub?.sandbox?' (test)':''}`;
   const statusEl=document.getElementById('subStatus');
   const dateLabel=document.getElementById('subDateLabel'), dateEl=document.getElementById('subDate');
-  if(S.plan==='base' || !sub){
-    statusEl.className='sub-badge'; statusEl.innerHTML=I('check','ic-sm')+'Actif';
-    dateLabel.textContent='Renouvellement'; dateEl.textContent='Aucun';
+
+  if(founder){
+    statusEl.className='sub-badge';
+    statusEl.innerHTML=I('crown','ic-sm')+'Fondateur';
+    dateLabel.textContent='Abonnement';
+    dateEl.textContent='À vie';
+  } else if(S.plan==='base' || !sub){
+    statusEl.className='sub-badge';
+    statusEl.innerHTML=I('check','ic-sm')+'Gratuit';
+    dateLabel.textContent='Renouvellement';
+    dateEl.textContent='Aucun';
+  } else if(sub.status==='refunded'){
+    statusEl.className='sub-badge off';
+    statusEl.innerHTML=I('alert','ic-sm')+'Remboursé';
+    dateLabel.textContent='Accès';
+    dateEl.textContent='Terminé';
   } else if(sub.status==='cancelled'){
-    statusEl.className='sub-badge off'; statusEl.innerHTML=I('alert','ic-sm')+'Résilié';
-    dateLabel.textContent='Accès jusqu\'au'; dateEl.textContent=fmtDate(sub.endDate);
+    statusEl.className='sub-badge off';
+    statusEl.innerHTML=I('alert','ic-sm')+'Résilié';
+    dateLabel.textContent='Accès jusqu’au';
+    dateEl.textContent=sub.currentPeriodEnd?fmtDate(sub.currentPeriodEnd):fmtDate(sub.startedAt);
+  } else if(sub.status==='past_due'){
+    statusEl.className='sub-badge off';
+    statusEl.innerHTML=I('alert','ic-sm')+'Paiement en échec';
+    dateLabel.textContent='Prochain essai';
+    dateEl.textContent=sub.currentPeriodEnd?fmtDate(sub.currentPeriodEnd):'—';
   } else {
-    statusEl.className='sub-badge'; statusEl.innerHTML=I('check','ic-sm')+'Actif';
-    dateLabel.textContent='Prochain renouvellement'; dateEl.textContent=fmtDate(addMonth(sub.startedAt));
+    statusEl.className='sub-badge';
+    statusEl.innerHTML=I('check','ic-sm')+'Actif';
+    dateLabel.textContent='Prochain renouvellement';
+    dateEl.textContent=sub.currentPeriodEnd?fmtDate(sub.currentPeriodEnd):fmtDate(sub.startedAt);
   }
 }
-function logout(){ S.user=null; save(); show('screen-landing'); toast('Déconnecté (démo).'); }
-function resetData(){ if(!confirm('Réinitialiser toutes les données de démonstration ?')) return;
-  localStorage.removeItem(LS); S=DEF_STATE(); show('screen-landing'); toast('Données réinitialisées.'); }
+
+async function logout(){
+  try { await api('POST','/api/auth/logout'); } catch {}
+  S = DEF_STATE();
+  try { localStorage.removeItem(LS); } catch {}
+  hideServerBanner();
+  show('screen-landing');
+  initCookies();
+  toast('Tu es déconnecté.');
+}
+
+function openDeleteAccount(){
+  document.getElementById('deletePwd').value='';
+  setDeleteError('');
+  document.getElementById('deleteModal').classList.remove('hidden');
+}
+function closeDeleteAccount(){ document.getElementById('deleteModal').classList.add('hidden'); }
+function setDeleteError(message){
+  const el=document.getElementById('deleteError');
+  if(!message){ el.classList.add('hidden'); el.innerHTML=''; return; }
+  el.innerHTML=`${I('alert','ic-sm')}<span></span>`;
+  el.querySelector('span').textContent=message;
+  el.classList.remove('hidden');
+}
+async function confirmDeleteAccount(){
+  const pwd=document.getElementById('deletePwd').value;
+  if(!pwd) return setDeleteError('Saisis ton mot de passe pour confirmer.');
+  const btn=document.getElementById('deleteSubmit');
+  btn.disabled=true; btn.textContent='Suppression…';
+  try {
+    await api('DELETE','/api/me',{password:pwd});
+    S=DEF_STATE();
+    try { localStorage.removeItem(LS); } catch {}
+    closeDeleteAccount();
+    show('screen-landing');
+    toast('Compte supprimé. Toutes tes données ont été effacées.');
+  } catch(err){
+    setDeleteError(err.message);
+  } finally {
+    btn.disabled=false; btn.textContent='Supprimer définitivement';
+  }
+}
 
 /* =========================================================
    DÉTAIL DU DÉFI
@@ -1316,14 +1724,14 @@ function startSession(id){
   } else if(c.kind==='beginner'){
     steps=[{label:'Pompes normales',target:5,reps:0},{label:'Pompes écartées',target:5,reps:0},{label:'Pompes '+S.beginnerType,target:5,reps:0}];
   } else {
-    steps=c.variants.map(v=>({label:v.n,target:v.r,reps:0,locked:!!v.unlockAt&&st.sets<v.unlockAt}));
+    steps=c.variants.map((v,i)=>({label:v.n,target:v.r,reps:0,index:i,locked:!!v.unlockAt&&st.sets<v.unlockAt}));
   }
   cam={c,steps,cur:0,mode:'sim'};
   closeDetail();
   document.getElementById('cameraOverlay').classList.remove('hidden');
   document.getElementById('camTitle').childNodes[0].nodeValue=c.name;
   document.getElementById('camSubtitle').textContent =
-    c.kind==='365' ? `Jour ${S.day} · ${S.mode365==='fragmente'?effSeries()+' séries':'mode enchaîné'} · ${S.day} répétitions`
+    c.kind==='365' ? `Jour ${S.day} · ${S.mode365==='fragmente'?effSeries()+(effSeries()>1?' séries':' série'):'mode enchaîné'} · ${S.day} répétitions`
     : c.kind==='beginner' ? `Enchaînement 5 + 5 + 5 · variante ${S.beginnerType}`
     : 'Circuit — variantes obligatoires, aucun skip';
   logFeed('Session lancée. Bonne série.');
@@ -1417,18 +1825,18 @@ function setCamMode(m){
         logFeed('Caméra active — comptage manuel et validation posture.'); })
       .catch(()=>{ v.classList.add('hidden'); ph.classList.remove('hidden');
         ph.innerHTML=`<div class="big">${I('camera','ic-xl')}</div>Accès caméra refusé ou indisponible.<br>Reste en mode <b style="color:var(--txt)">Simulation</b> pour tester le défi.`;
-        toast('Caméra indisponible — mode simulation conservé.','err'); cam.mode='sim';
+        toast('Caméra indisponible — mode manuel conservé.','err'); cam.mode='sim';
         document.getElementById('modeSim').classList.add('on'); document.getElementById('modeReal').classList.remove('on');
         document.getElementById('simPanel').style.display='block'; });
   } else {
     if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; }
     v.classList.add('hidden'); ph.classList.remove('hidden');
-    logFeed('Mode simulation activé.');
+    logFeed('Mode manuel activé.');
   }
 }
 
-function finishChallenge(){
-  if(!cam) return;
+async function finishChallenge(){
+  if(!cam || cam.finishing) return;
   const required=cam.steps.filter(s=>!s.locked);
   const undone=required.filter(s=>s.reps<s.target);
   if(undone.length){
@@ -1436,18 +1844,32 @@ function finishChallenge(){
     logFeed('Validation bloquée : toutes les variantes prévues doivent être réalisées.','bad');
     return;
   }
-  const c=cam.c, st=challengeState(c.id);
+  const c=cam.c;
   const total=required.reduce((a,s)=>a+s.target,0);
-  let detail='';
-  if(c.kind==='365'){ detail = S.mode365==='fragmente'?`${effSeries()} séries`:'enchaîné'; S.dayDone.push(S.day); S.day=Math.min(365,S.day+1); }
-  else if(c.kind==='beginner'){ detail='5 + 5 + 5 · '+S.beginnerType; }
-  else { st.sets++; st.done=true; detail=`circuit ${st.sets}${st.sets>1?' (rejeu)':''}`; }
-  S.sessions.unshift({date:new Date().toISOString(),name:c.name,reps:total,detail});
-  save();
-  const dayMsg = c.kind==='365' ? ` Jour ${S.day} débloqué.` : '';
-  stopSession(false);
-  renderAll();
-  toast(`Défi validé : ${total} pompes.${dayMsg}`);
+  const payload={challengeId:c.id,reps:total};
+  if(c.kind==='circuit'){
+    payload.variants=required.map(s=>({index:s.index,reps:s.reps}));
+  }
+
+  const btn=document.getElementById('finishBtn');
+  const original=btn.innerHTML;
+  cam.finishing=true;
+  btn.disabled=true;
+  btn.innerHTML='<span class="spinner"></span>Validation…';
+  try {
+    const res=await api('POST','/api/workouts',payload);
+    applyState(res.state);
+    const dayMsg = c.kind==='365' ? ` Jour ${res.result.day} débloqué.` : '';
+    stopSession(false);
+    toast(`Défi validé : ${res.result.reps} pompes.${dayMsg}`);
+  } catch(err){
+    if(cam) cam.finishing=false;
+    btn.disabled=false;
+    btn.innerHTML=original;
+    toast(err.message,'err');
+    logFeed('Validation refusée : '+err.message,'bad');
+    if(err.code==='already_done_today') stopSession(false);
+  }
 }
 
 function stopSession(ask){
@@ -1486,12 +1908,24 @@ function closeLegal(){ document.getElementById('legalModal').classList.add('hidd
 /* =========================================================
    COOKIES
    ========================================================= */
+const CONSENT_LS = 'pousse_encore_consent';
+
+function readLocalConsent(){
+  try { return JSON.parse(localStorage.getItem(CONSENT_LS) || 'null'); } catch { return null; }
+}
+function persistConsent(consent){
+  const full = { necessary:true, ...consent, date:new Date().toISOString(), version:1 };
+  try { localStorage.setItem(CONSENT_LS, JSON.stringify(full)); } catch {}
+  S.consent = full;
+  if (S.user?.id) api('POST','/api/consent', full).catch(()=>{});
+  return full;
+}
 function initCookies(){
-  if(!S.consent) document.getElementById('cookieBanner').classList.remove('hidden');
+  if(!S.consent) S.consent = readLocalConsent();
+  document.getElementById('cookieBanner').classList.toggle('hidden', Boolean(S.consent));
 }
 function consentAll(accept){
-  S.consent={necessary:true, analytics:accept, personalization:accept, marketing:accept, date:new Date().toISOString()};
-  save();
+  persistConsent({ analytics:accept, personalization:accept, marketing:accept });
   document.getElementById('cookieBanner').classList.add('hidden');
   document.getElementById('cookieModal').classList.add('hidden');
   toast(accept?'Cookies acceptés. Merci.':'Cookies non essentiels refusés.');
@@ -1509,12 +1943,11 @@ function closeCookieSettings(){
   if(!S.consent) document.getElementById('cookieBanner').classList.remove('hidden');
 }
 function saveCookieSettings(){
-  S.consent={necessary:true,
+  persistConsent({
     analytics:document.getElementById('ckAnalytics').checked,
     personalization:document.getElementById('ckPersonalization').checked,
     marketing:document.getElementById('ckMarketing').checked,
-    date:new Date().toISOString()};
-  save();
+  });
   document.getElementById('cookieBanner').classList.add('hidden');
   document.getElementById('cookieModal').classList.add('hidden');
   toast('Préférences de cookies enregistrées.');
@@ -1528,89 +1961,246 @@ function openManageSub(){ subView='main'; renderSub(); document.getElementById('
 function closeManageSub(){ document.getElementById('subModal').classList.add('hidden'); }
 function refundEligible(){
   const sub=S.subscription;
-  if(!sub) return false;
+  if(!sub || sub.status==='refunded' || sub.status==='founder' || sub.lifetime || !sub.startedAt) return false;
   return (Date.now()-new Date(sub.startedAt).getTime()) <= 14*86400000;
 }
+function subEndLabel(sub){
+  return sub.currentPeriodEnd ? fmtDate(sub.currentPeriodEnd) : fmtDate(sub.startedAt);
+}
+
 function renderSub(){
   const box=document.getElementById('subContent');
+  if(S.subscription?.status==='founder' || S.user?.founder){
+    box.innerHTML=`
+      <h3>Abonnement fondateur</h3>
+      <div class="sub">Tu fais partie des fondateurs : l'offre <b style="color:var(--lime)">Max t'est offerte à vie</b>, sans aucun prélèvement.</div>
+      <div class="panel" style="margin-top:16px;background:var(--card)">
+        <div class="list-row"><span>Formule</span><b>Max — offert à vie</b></div>
+        <div class="list-row"><span>Statut</span><span class="sub-badge">${I('crown','ic-sm')}Fondateur</span></div>
+        <div class="list-row"><span>Prochain prélèvement</span><b>Aucun</b></div>
+        <div class="list-row"><span>Moyen de paiement</span><b>Aucun</b></div>
+      </div>
+      <div class="warn-line" style="margin-top:14px">${I('info','ic-sm')}<span>Accès complet aux niveaux Avancé et Confirmé, au Mini Coach et aux 3 défis Pro tant que ton compte existe.</span></div>
+      <button class="btn btn-primary btn-block" style="margin-top:16px" onclick="closeManageSub()">Continuer</button>`;
+    return;
+  }
   if(S.plan==='base'||!S.subscription){
     box.innerHTML=`
       <h3>Abonnement</h3>
-      <div class="sub">Tu es actuellement sur l'offre gratuite <b>Base</b>. Aucun paiement n'est enregistré.</div>
+      <div class="sub">Tu es actuellement sur l'offre gratuite <b>Base</b>. Aucun moyen de paiement n'est enregistré.</div>
       <div class="panel" style="margin-top:16px;background:var(--card)">
         <div class="list-row"><span>Formule</span><b>Base — 0 €</b></div>
         <div class="list-row"><span>Engagement</span><b>Aucun</b></div>
         <div class="list-row"><span>Prochain prélèvement</span><b>Aucun</b></div>
+        <div class="list-row"><span>Moyen de paiement</span><b>Aucun</b></div>
       </div>
       <button class="btn btn-primary btn-block" style="margin-top:16px" onclick="closeManageSub();switchTab('offres')">Voir les offres</button>`;
     return;
   }
   const sub=S.subscription, plan=PLANS[sub.plan];
-  const end=sub.endDate?fmtDate(sub.endDate):fmtDate(addMonth(sub.startedAt));
+  const end=subEndLabel(sub);
+  const cancelled=sub.status==='cancelled';
+  const refunded=sub.status==='refunded';
+  const sandbox=Boolean(sub.sandbox);
+  const providerLabel = sandbox
+    ? 'Caisse d’essai (aucun débit)'
+    : sub.provider === 'paypal'
+      ? 'PayPal'
+      : 'Carte bancaire — Stripe';
 
   if(subView==='cancel'){
     box.innerHTML=`
       <h3>Résilier l'abonnement</h3>
       <div class="sub">Tu conserves l'accès à l'offre ${plan.name} jusqu'au <b style="color:var(--txt)">${end}</b>. Aucun nouveau prélèvement ne sera effectué.</div>
       <div class="warn-line" style="margin-top:14px">${I('alert','ic-sm')}<span>La résiliation prend effet à la fin de la période en cours. Ton historique et tes défis restent conservés.</span></div>
-      <div class="field" style="margin-top:16px"><label>Motif (facultatif)</label>
-        <select id="cancelReason"><option value="">Sans précision</option><option>Trop cher</option><option>Je n'utilise plus le service</option><option>Manque de temps</option><option>Problème technique</option><option>Autre</option></select></div>
       <div style="display:flex;gap:8px;margin-top:18px">
         <button class="btn btn-ghost" style="flex:1" onclick="subView='main';renderSub()">Retour</button>
-        <button class="btn btn-danger" style="flex:1" onclick="cancelSubscription()">Confirmer la résiliation</button>
+        <button class="btn btn-danger" style="flex:1" id="cancelBtn" onclick="cancelSubscription()">Confirmer la résiliation</button>
       </div>`;
     return;
   }
 
-  const cancelled=sub.status==='cancelled';
   box.innerHTML=`
     <h3>Gérer l'abonnement</h3>
-    <div class="sub">Offre ${plan.name} — ${plan.price} ${plan.period}.</div>
+    <div class="sub">Offre ${plan.name} — ${plan.price} ${plan.period}${sandbox?' · paiement test':''}.</div>
     <div class="panel" style="margin-top:16px;background:var(--card)">
-      <div class="list-row"><span>Statut</span><span class="sub-badge ${cancelled?'off':''}">${I(cancelled?'alert':'check','ic-sm')}${cancelled?'Résilié':'Actif'}</span></div>
+      <div class="list-row"><span>Statut</span><span class="sub-badge ${cancelled||refunded?'off':''}">${I(cancelled||refunded?'alert':'check','ic-sm')}${refunded?'Remboursé':cancelled?'Résilié':'Actif'}</span></div>
       <div class="list-row"><span>Début de l'abonnement</span><b>${fmtDate(sub.startedAt)}</b></div>
-      <div class="list-row"><span>${cancelled?'Accès jusqu\'au':'Prochain renouvellement'}</span><b>${end}</b></div>
+      <div class="list-row"><span>${cancelled||refunded?'Accès jusqu’au':'Prochain renouvellement'}</span><b>${refunded?'Terminé':end}</b></div>
       <div class="list-row"><span>Prix</span><b>${plan.price} TTC / mois</b></div>
-      <div class="list-row"><span>Remboursement</span><b>${sub.refundRequested?'Demande envoyée':(refundEligible()?'Éligible (14 jours)':'Non éligible')}</b></div>
+      <div class="list-row"><span>Paiement</span><b>${providerLabel}</b></div>
+      <div class="list-row"><span>Rétractation 14 jours</span><b>${refunded?'Remboursé':refundEligible()?'Éligible':'Délai dépassé'}</b></div>
     </div>
-    ${cancelled?`
-      <div class="warn-line" style="margin-top:14px">${I('info','ic-sm')}<span>Ton abonnement est résilié. Tu gardes l'accès jusqu'au ${end}. Tu peux revenir en arrière à tout moment.</span></div>
-      <button class="btn btn-primary btn-block" style="margin-top:16px" onclick="reactivateSubscription()">Réactiver l'abonnement</button>`
+    ${refunded?`
+      <div class="warn-line" style="margin-top:14px">${I('info','ic-sm')}<span>Ton abonnement a été remboursé et l'accès payant est terminé. Tu peux souscrire à nouveau quand tu veux.</span></div>
+      <button class="btn btn-primary btn-block" style="margin-top:16px" onclick="closeManageSub();switchTab('offres')">Voir les offres</button>`
+    : cancelled?`
+      <div class="warn-line" style="margin-top:14px">${I('info','ic-sm')}<span>Ton abonnement est résilié. Tu gardes l'accès jusqu'au ${end}.${sub.provider === 'paypal' ? ' Un abonnement PayPal annulé ne peut pas être réactivé : souscris à nouveau depuis les offres.' : ' Tu peux revenir en arrière à tout moment.'}</span></div>
+      ${sub.provider === 'paypal'
+        ? `<button class="btn btn-primary btn-block" style="margin-top:16px" onclick="closeManageSub();switchTab('offres')">Voir les offres</button>`
+        : `<button class="btn btn-primary btn-block" style="margin-top:16px" onclick="reactivateSubscription()">Réactiver l'abonnement</button>`}`
     :`
       <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
-        ${refundEligible()&&!sub.refundRequested?`<button class="btn btn-ghost btn-block" onclick="requestRefund()">${I('receipt','ic-sm')}Demander un remboursement (14 jours)</button>`:''}
+        ${!sandbox?`<button class="btn btn-ghost btn-block" onclick="openBillingPortal()">${I('card','ic-sm')}Gérer ma carte et mes factures</button>`:''}
+        ${refundEligible()?`<button class="btn btn-ghost btn-block" onclick="requestRefund()">${I('receipt','ic-sm')}Demander un remboursement (14 jours)</button>`:''}
         <button class="btn btn-danger btn-block" onclick="subView='cancel';renderSub()">Résilier l'abonnement</button>
       </div>`}
     <p style="font-size:11px;color:var(--dim);line-height:1.6;margin-top:14px;text-align:center">
       Résiliation sans frais, effective à la fin de la période en cours. Détails dans
       <a style="color:var(--muted);text-decoration:underline;cursor:pointer" onclick="closeManageSub();openLegal('resiliation')">Résiliation & remboursement</a>.</p>`;
 }
-function cancelSubscription(){
-  const sub=S.subscription; if(!sub) return;
-  sub.status='cancelled'; sub.cancelledAt=new Date().toISOString();
-  sub.endDate=addMonth(sub.startedAt).toISOString();
-  sub.reason=document.getElementById('cancelReason')?.value||'';
-  save(); subView='main'; renderSub(); renderAccount();
-  toast('Abonnement résilié. Accès conservé jusqu\'au '+fmtDate(sub.endDate)+'.');
+
+async function openBillingPortal(){
+  if (S.subscription?.provider === 'paypal') {
+    toast('Ton abonnement est géré par PayPal. Résilie-le ici, ou depuis ton compte PayPal.','info');
+    return;
+  }
+  try {
+    const res = await api('POST','/api/billing/portal',{});
+    if (res.url) window.location.assign(res.url);
+    else toast('Gestion de la carte disponible après activation des paiements Stripe.','info');
+  } catch (err) {
+    toast(err.message,'err');
+  }
 }
-function reactivateSubscription(){
-  const sub=S.subscription; if(!sub) return;
-  sub.status='active'; sub.cancelledAt=null; sub.endDate=null;
-  save(); renderSub(); renderAccount(); toast('Abonnement réactivé.');
+
+async function cancelSubscription(){
+  const btn=document.getElementById('cancelBtn');
+  if(btn){ btn.disabled=true; btn.textContent='Résiliation…'; }
+  try {
+    const res=await api('POST','/api/billing/cancel',{cancel:true});
+    applyState(res.state);
+    subView='main'; renderSub();
+    toast('Abonnement résilié. Accès conservé jusqu’au '+subEndLabel(S.subscription)+'.');
+  } catch (err) {
+    if(btn){ btn.disabled=false; btn.textContent='Confirmer la résiliation'; }
+    toast(err.message,'err');
+  }
 }
-function requestRefund(){
-  const sub=S.subscription; if(!sub) return;
+
+async function reactivateSubscription(){
+  try {
+    const res=await api('POST','/api/billing/cancel',{cancel:false});
+    applyState(res.state);
+    renderSub();
+    toast('Abonnement réactivé.');
+  } catch (err) {
+    toast(err.message,'err');
+  }
+}
+
+async function requestRefund(){
+  if(S.subscription?.status==='founder' || S.user?.founder){ toast('Ton abonnement fondateur est gratuit à vie : aucun remboursement nécessaire.','info'); return; }
   if(!refundEligible()){ toast('Délai de rétractation de 14 jours dépassé.','err'); return; }
-  if(!confirm('Confirmer la demande de remboursement intégral (droit de rétractation de 14 jours) ?')) return;
-  sub.refundRequested=true; sub.refundStatus='en cours';
-  save(); renderSub(); renderAccount();
-  toast('Demande de remboursement enregistrée — traitement sous 14 jours ouvrés.');
+  if(!confirm('Confirmer la demande de remboursement intégral (droit de rétractation de 14 jours) ? L’accès payant sera interrompu.')) return;
+  try {
+    const res=await api('POST','/api/billing/refund',{});
+    applyState(res.state);
+    renderSub();
+    toast('Remboursement effectué. Il apparaît sous 5 à 10 jours sur ton moyen de paiement.');
+  } catch (err) {
+    toast(err.message,'err');
+  }
 }
 
 /* ---------- init ---------- */
-renderAll();
-if(S.user && S.obDone) enterApp(); else show('screen-landing');
-initCookies();
+async function refreshState(retries = 0) {
+  for (let attempt = 0; attempt <= retries; attempt += 1) {
+    try {
+      const data = await api('GET', '/api/me');
+      applyState(data.state);
+      return data.state;
+    } catch (err) {
+      if (err.status === 401 || err.offline || attempt === retries) throw err;
+      await new Promise((r) => setTimeout(r, 1200));
+    }
+  }
+  return null;
+}
+
+async function boot() {
+  initCookies();
+  renderAll();
+  const params = new URLSearchParams(location.search);
+  const billing = params.get('billing');
+
+  if (location.protocol === 'file:') {
+    showServerBanner('Ouvre l’application via le serveur (http://localhost:3000) : les comptes, la progression et les paiements nécessitent le backend.');
+    show('screen-landing');
+    return;
+  }
+
+  try {
+    CFG = await api('GET', '/api/config');
+  } catch {
+    CFG = null;
+  }
+
+  let loggedIn = false;
+  try {
+    const data = await api('GET', '/api/me');
+    applyState(data.state);
+    loggedIn = true;
+    hideServerBanner();
+    if (!data.state.obDone) startOnboarding(); else enterApp();
+    if (params.get('next') === 'offres') switchTab('offres');
+  } catch (err) {
+    show('screen-landing');
+    if (err.offline) {
+      showServerBanner('Serveur injoignable. Lance le backend avec « npm start » puis recharge la page.');
+    } else if (err.status !== 401) {
+      showServerBanner(err.message);
+    }
+  }
+
+  if (billing) {
+    const payProvider = params.get('provider');
+    if (billing === 'success') {
+      // Le webhook Stripe / PayPal peut arriver avec quelques secondes de retard.
+      try { await refreshState(params.get('test') ? 0 : 4); } catch { /* ignore */ }
+      if (loggedIn) {
+        toast(params.get('test')
+          ? 'Paiement test validé — abonnement activé (aucun débit).'
+          : payProvider === 'paypal'
+            ? 'Paiement PayPal confirmé — ton abonnement est actif.'
+            : 'Paiement confirmé — ton abonnement est actif.');
+        if (params.get('test')) switchTab('offres');
+      }
+    } else if (billing === 'pending') {
+      toast('PayPal n’a pas encore validé l’abonnement. Réessaie dans un instant.', 'info');
+    } else if (billing === 'error') {
+      toast('Le paiement n’a pas pu être vérifié. Aucun abonnement n’a été activé.', 'err');
+    } else if (billing === 'cancel') {
+      toast('Paiement annulé — aucun montant n’a été débité.', 'info');
+    } else if (billing === 'portal') {
+      try { await refreshState(1); } catch { /* ignore */ }
+      if (loggedIn) toast('Retour depuis la gestion de l’abonnement.');
+    }
+    const keep = params.get('next');
+    history.replaceState(null, '', location.pathname + (keep ? `?next=${encodeURIComponent(keep)}` : ''));
+  }
+
+  const authParam = params.get('auth');
+  if (authParam) {
+    const provider = params.get('provider');
+    const label = provider === 'apple' ? 'Apple' : provider === 'google' ? 'Google' : 'le fournisseur';
+    if (authParam === 'success' && loggedIn) {
+      toast('Connexion réussie — bienvenue !');
+    } else if (authParam === 'cancelled') {
+      toast(`Connexion ${label} annulée.`, 'info');
+    } else if (authParam === 'unconfigured') {
+      toast(`La connexion ${label} n’est pas encore configurée. Renseigne les clés OAuth dans .env.`, 'err');
+    } else if (authParam === 'state') {
+      toast('Session de connexion expirée. Relance la connexion.', 'err');
+    } else if (authParam === 'error') {
+      toast(`La connexion ${label} a échoué. Réessaie ou utilise ton email.`, 'err');
+    }
+    const keep = params.get('next');
+    history.replaceState(null, '', location.pathname + (keep ? `?next=${encodeURIComponent(keep)}` : ''));
+  }
+}
+
+boot();
 </script>
 
 </body>
