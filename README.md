@@ -14,15 +14,12 @@ ses préférences (objectif, variante, consentement cookies).
 
 Aucune dépendance npm : uniquement Node.js (>= 22.5, pour `node:sqlite`).
 
-## GitHub Pages gratuit
+## Hébergement GitHub Pages
 
-La racine du dépôt contient la version statique publiée sur GitHub Pages. Les défis 365
-Jours et Débutant, ainsi que la progression, fonctionnent sans compte et sont enregistrés
-uniquement dans le stockage local du navigateur. Les données ne sont ni synchronisées ni
-récupérables depuis un autre appareil. Comptes, connexion, Mini Coach Avancé, parrainage et
-paiements nécessitent le serveur Node ci-dessous et ne sont pas disponibles sur GitHub Pages.
-
-GitHub Pages déploie automatiquement la branche `main` depuis la racine du dépôt.
+GitHub Pages publie l'interface depuis la racine du dépôt, mais ne peut pas exécuter le
+serveur Node. Les comptes, la progression synchronisée, le parrainage et les paiements
+nécessitent que le serveur Node ci-dessous soit démarré et accessible. Sans ce backend,
+les requêtes `/api/*` renvoient 404 sur GitHub Pages.
 
 ```bash
 cd pump
