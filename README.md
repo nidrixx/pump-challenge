@@ -14,6 +14,12 @@ ses préférences (objectif, variante, consentement cookies).
 
 Aucune dépendance npm : uniquement Node.js (>= 22.5, pour `node:sqlite`).
 
+## Déploiement Render
+
+Le fichier `render.yaml` décrit le service Docker, son contrôle de santé et son disque
+persistant SQLite. Après la création du service, renseigne `APP_URL` avec l'URL HTTPS finale
+attribuée par Render.
+
 ```bash
 cd pump
 cp .env.example .env      # puis renseigne tes clés (voir plus bas)
