@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POUSSE. ENCORE. — Challenges de pompes face caméra</title>
+<link rel="icon" type="image/png" href="push365-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0B0E; --bg2:#0E1014; --card:#14171C; --card2:#191D24;
+  --line:rgba(255,255,255,.075); --line2:rgba(255,255,255,.13);
+  --txt:#EEF0F3; --muted:#8D95A3; --dim:#5D6470;
+  --lime:#CDF564; --lime2:#A8D93B; --orange:#FF6B35; --red:#FF4D6A; --blue:#6BB8FF;
+  --grad:linear-gradient(105deg,var(--lime),var(--orange));
+  --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.display{font-family:'Archivo Black',Impact,sans-serif;text-transform:uppercase;letter-spacing:-.6px;line-height:1.02}
+button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select,textarea{font-family:inherit;color:inherit}
+a{color:inherit}
+.hidden{display:none!important}
+.screen{min-height:100vh}
+.ic{width:18px;height:18px;flex:0 0 auto;display:inline-block;vertical-align:middle}
+.ic-sm{width:15px;height:15px}
+.ic-lg{width:22px;height:22px}
+.ic-xl{width:26px;height:26px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:12px;
+  font-weight:700;font-size:13.5px;letter-spacing:.4px;transition:.18s;border:1px solid transparent;white-space:nowrap}
+.btn-primary{background:var(--grad);color:#0A0B0E;box-shadow:0 6px 22px rgba(205,245,100,.13)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(255,107,53,.22)}
+.btn-ghost{border-color:var(--line2);background:var(--card);color:var(--txt)}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+.btn-quiet{background:transparent;border-color:var(--line);color:var(--muted)}
+.btn-quiet:hover{color:var(--txt);border-color:var(--line2)}
+.btn-sm{padding:9px 13px;font-size:12px;border-radius:10px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.42;cursor:not-allowed;transform:none!important;box-shadow:none}
+.btn-primary:disabled{background:#1D2128;color:#6C7482;opacity:.9}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;font-size:10.5px;font-weight:700;
+  letter-spacing:.9px;text-transform:uppercase;background:rgba(205,245,100,.09);color:var(--lime);border:1px solid rgba(205,245,100,.22)}
+.chip .ic{width:12px;height:12px}
+.chip.orange{background:rgba(255,107,53,.09);color:var(--orange);border-color:rgba(255,107,53,.25)}
+.chip.blue{background:rgba(107,184,255,.08);color:var(--blue);border-color:rgba(107,184,255,.22)}
+.chip.muted{background:rgba(141,149,163,.08);color:var(--muted);border-color:var(--line)}
+.chip.red{background:rgba(255,77,106,.08);color:var(--red);border-color:rgba(255,77,106,.25)}
+
+/* landing */
+#screen-landing{background:radial-gradient(900px 520px at 78% -12%,rgba(255,107,53,.16),transparent 62%),
+  radial-gradient(800px 520px at -8% 24%,rgba(205,245,100,.09),transparent 60%),var(--bg);padding-bottom:40px}
+.nav{max-width:1140px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;font-family:'Archivo Black';font-size:19px;letter-spacing:-.8px;text-transform:uppercase}
+.logo-img{width:32px;height:32px;border-radius:9px;display:block;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.logo-word{color:var(--txt);white-space:nowrap}
+.logo-word span{color:var(--lime)}
+.hero{max-width:880px;margin:0 auto;padding:74px 24px 54px;text-align:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;
+  color:var(--lime);border:1px solid rgba(205,245,100,.25);background:rgba(205,245,100,.06);padding:7px 14px;border-radius:999px;margin-bottom:26px}
+.hero h1{font-size:clamp(38px,6.2vw,68px)}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:16.5px;line-height:1.7;margin:22px auto 30px;max-width:620px}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stats-row{display:flex;justify-content:center;gap:44px;margin-top:48px;flex-wrap:wrap}
+.stat b{display:block;font-family:'Archivo Black';font-size:28px;color:var(--lime);line-height:1.1}
+.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px}
+.trust{max-width:1140px;margin:26px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.trust .t{background:linear-gradient(160deg,rgba(255,255,255,.028),rgba(255,255,255,.008));border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.trust .t .ti{width:36px;height:36px;border-radius:10px;background:rgba(205,245,100,.08);border:1px solid rgba(205,245,100,.16);
+  display:grid;place-items:center;color:var(--lime);margin-bottom:13px}
+.trust .t b{display:block;font-size:13.5px;margin-bottom:6px}
+.trust .t p{font-size:12.5px;color:var(--muted);line-height:1.6}
+.footer{max-width:1140px;margin:54px auto 0;padding:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;color:var(--dim);font-size:12px}
+.footer nav{display:flex;gap:18px;flex-wrap:wrap}
+.footer a{cursor:pointer;transition:.15s}
+.footer a:hover{color:var(--lime)}
+
+/* modals */
+.overlay{position:fixed;inset:0;background:rgba(4,5,7,.8);backdrop-filter:blur(8px);z-index:80;display:flex;align-items:center;
+  justify-content:center;padding:18px;overflow-y:auto}
+.modal{background:var(--bg2);border:1px solid var(--line2);border-radius:20px;width:100%;max-width:470px;padding:26px;position:relative;
+  animation:pop .22s ease;box-shadow:0 30px 80px rgba(0,0,0,.6);max-height:92vh;overflow-y:auto}
+.modal.wide{max-width:680px}
+@keyframes pop{from{transform:translateY(12px);opacity:0}}
+.modal h3{font-size:21px}
+.modal .sub{color:var(--muted);font-size:13px;line-height:1.6;margin-top:7px}
+.close-x{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;
+  color:var(--muted);background:var(--card);border:1px solid var(--line);transition:.15s}
+.close-x:hover{color:var(--txt);border-color:var(--line2)}
+.auth-logo{width:46px;height:46px;border-radius:13px;display:block;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.auth-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:var(--card);padding:4px;border-radius:12px;margin:18px 0}
+.auth-tabs button{padding:9px 4px;border-radius:9px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.auth-tabs button.on{background:var(--card2);color:var(--txt);box-shadow:inset 0 0 0 1px var(--line2)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:6px}
+.field input,.field select{width:100%;padding:13px 14px;border-radius:11px;background:var(--card);border:1px solid var(--line2);
+  font-size:14px;outline:none;transition:.15s}
+.field input:focus,.field select:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(205,245,100,.08)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1;min-width:0}
+.divider{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:10px;text-transform:uppercase;letter-spacing:1.2px;margin:16px 0}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* onboarding */
+#screen-onboarding{display:flex;align-items:center;justify-content:center;padding:24px;
+  background:radial-gradient(700px 420px at 50% -12%,rgba(255,107,53,.16),transparent 62%),var(--bg)}
+.ob-card{max-width:540px;width:100%;text-align:center}
+.ob-icon{width:84px;height:84px;margin:0 auto 26px;border-radius:22px;background:var(--grad);display:grid;place-items:center;color:#0A0B0E;
+  box-shadow:0 18px 40px rgba(255,107,53,.18)}
+.ob-card h2{font-size:30px;margin-bottom:14px}
+.ob-card p{color:var(--muted);line-height:1.7;font-size:14.5px}
+.ob-dots{display:flex;gap:7px;justify-content:center;margin:30px 0 26px}
+.ob-dots i{width:7px;height:7px;border-radius:50%;background:var(--line2);transition:.2s}
+.ob-dots i.on{background:var(--lime);width:22px;border-radius:5px}
+.ob-actions{display:flex;gap:10px;justify-content:center}
+
+/* app shell */
+#screen-app{padding-bottom:92px}
+.appbar{position:sticky;top:0;z-index:40;background:rgba(10,11,14,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.appbar-in{max-width:1080px;margin:0 auto;padding:13px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.plan-tag{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;
+  padding:7px 11px;border-radius:9px;background:var(--card);border:1px solid var(--line)}
+.plan-tag b{color:var(--lime)}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.page-head h2{font-size:27px}
+.page-head p{color:var(--muted);font-size:12.5px;margin-top:7px}
+.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(14,16,20,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.tabbar-in{max-width:540px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabbar button{padding:11px 4px 13px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:9.5px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.7px;color:var(--muted);border-top:2px solid transparent;transition:.15s}
+.tabbar button .ic{width:19px;height:19px}
+.tabbar button.on{color:var(--lime);border-top-color:var(--lime)}
+.tab-pane{display:none;animation:fade .22s ease}
+.tab-pane.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.sec-title{display:flex;align-items:center;gap:12px;margin:32px 0 14px}
+.sec-title h3{font-size:15px;letter-spacing:.2px}
+.sec-title .ic{color:var(--lime)}
+.sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* focus 365 */
+.focus{position:relative;overflow:hidden;background:linear-gradient(125deg,#161a11,#101319 58%);border:1px solid var(--line2);
+  border-radius:20px;padding:24px;display:grid;grid-template-columns:1.35fr .9fr;gap:24px}
+.focus::before{content:"";position:absolute;width:340px;height:340px;top:-190px;left:-80px;border-radius:50%;
+  background:radial-gradient(circle,rgba(205,245,100,.13),transparent 70%);pointer-events:none}
+.focus::after{content:"";position:absolute;width:260px;height:260px;bottom:-180px;right:30px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,107,53,.13),transparent 70%);pointer-events:none}
+.focus .eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.focus-day{display:flex;align-items:baseline;gap:10px;margin:6px 0 14px}
+.focus-day b{font-family:'Archivo Black';font-size:54px;line-height:1;color:var(--lime)}
+.focus-day span{font-size:13px;color:var(--muted)}
+.focus h3{font-size:17px;margin-bottom:6px}
+.focus .fdesc{font-size:12.5px;color:var(--muted);line-height:1.6;max-width:430px}
+.seg{display:inline-flex;gap:3px;background:#0A0C0F;border:1px solid var(--line);border-radius:10px;padding:3px;margin-top:16px}
+.seg button{padding:8px 13px;border-radius:8px;font-size:11px;font-weight:600;letter-spacing:.3px;color:var(--muted);display:flex;align-items:center;gap:6px;transition:.15s}
+.seg button .ic{width:13px;height:13px}
+.seg button.on{background:var(--card2);color:var(--txt);box-shadow:inset 0 0 0 1px var(--line2)}
+.series-preview{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.series-preview i{font-style:normal;font-size:11px;font-weight:700;color:var(--lime);background:rgba(205,245,100,.07);
+  border:1px solid rgba(205,245,100,.2);border-radius:7px;padding:6px 9px}
+.focus-right{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;position:relative;z-index:1}
+.ring{--p:0;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--lime) calc(var(--p)*1%),#232830 0);display:grid;place-items:center}
+.ring-in{width:88px;height:88px;border-radius:50%;background:#12151A;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-in b{font-family:'Archivo Black';font-size:22px;line-height:1}
+.ring-in span{font-size:9.5px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:3px}
+.focus-right .btn{width:100%;max-width:230px}
+.focus-note{font-size:10.5px;color:var(--dim);text-align:center;display:flex;align-items:center;gap:5px}
+.focus-note .ic{width:12px;height:12px}
+
+/* filters + grid */
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 14px}
+.filters{display:flex;gap:3px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:3px;overflow-x:auto}
+.filters button{padding:8px 14px;border-radius:8px;font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap;transition:.15s}
+.filters button.on{background:var(--card2);color:var(--txt);box-shadow:inset 0 0 0 1px var(--line2)}
+.filters button em{font-style:normal;color:var(--dim);margin-left:5px;font-size:10px}
+.count{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(292px,1fr));gap:14px}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:12px;
+  position:relative;transition:.18s;overflow:hidden}
+.ch:hover{border-color:var(--line2);transform:translateY(-2px);background:var(--card2)}
+.ch::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:var(--grad);opacity:.55}
+.ch.locked::before{background:var(--line2);opacity:1}
+.ch-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ch-ic{width:40px;height:40px;border-radius:11px;background:rgba(205,245,100,.07);border:1px solid rgba(205,245,100,.16);
+  display:grid;place-items:center;color:var(--lime)}
+.ch.locked .ch-ic{background:rgba(141,149,163,.06);border-color:var(--line);color:var(--muted)}
+.ch h3{font-size:16.5px}
+.ch .desc{font-size:12.5px;color:var(--muted);line-height:1.6;flex:1}
+.ch-tags{display:flex;gap:6px;flex-wrap:wrap}
+.ch-meta{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.ch-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--dim)}
+.prog{height:5px;border-radius:4px;background:#0A0C0F;overflow:hidden;border:1px solid var(--line)}
+.prog i{display:block;height:100%;background:var(--grad);border-radius:4px;transition:width .4s}
+.ch-foot{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.lock-line{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);background:#0E1116;border:1px solid var(--line);
+  border-radius:10px;padding:10px 12px}
+.lock-line .ic{color:var(--orange)}
+.lock-line a{margin-left:auto;color:var(--orange);font-weight:700;cursor:pointer;white-space:nowrap}
+.empty-filter{grid-column:1/-1;text-align:center;color:var(--muted);font-size:13px;padding:36px;border:1px dashed var(--line);border-radius:14px}
+
+/* coach */
+.coach{background:linear-gradient(155deg,#12151A,#0E1116);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;grid-template-columns:1.05fr 1fr;gap:24px}
+.coach .head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.coach h3{font-size:17px}
+.coach .head p{color:var(--muted);font-size:12px;margin-top:5px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center}
+.kpi b{display:block;font-family:'Archivo Black';font-size:21px;color:var(--lime)}
+.kpi span{font-size:9.5px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:7px;height:104px;padding-top:8px}
+.bars div{flex:1;background:linear-gradient(180deg,var(--lime),rgba(205,245,100,.25));border-radius:5px 5px 2px 2px;min-height:5px;position:relative}
+.bars div span{position:absolute;bottom:-19px;left:0;right:0;text-align:center;font-size:9px;color:var(--dim)}
+.tip{background:var(--card);border:1px solid var(--line);border-left:2px solid var(--lime);border-radius:0 12px 12px 0;padding:15px;
+  font-size:12.5px;line-height:1.65;color:#C7CDD7}
+.tip b{color:var(--lime);display:flex;align-items:center;gap:6px;margin-bottom:7px;font-size:10.5px;text-transform:uppercase;letter-spacing:1px}
+.hist{display:flex;flex-direction:column;gap:7px;max-height:212px;overflow-y:auto}
+.hist .h{display:flex;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12px}
+.hist .h span{color:var(--muted);font-size:10.5px}
+.hist .empty{color:var(--muted);font-size:12.5px;text-align:center;padding:24px;border:1px dashed var(--line);border-radius:11px}
+
+/* referral */
+.ref-hero{background:linear-gradient(135deg,#151A12,#0F1217 62%);border:1px solid var(--line2);border-radius:20px;padding:28px;
+  text-align:center;position:relative;overflow:hidden}
+.ref-hero::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;top:-150px;right:-90px;
+  background:radial-gradient(circle,rgba(205,245,100,.13),transparent 70%)}
+.ref-hero h3{font-size:23px;margin-top:14px}
+.ref-hero p{color:var(--muted);font-size:13px;line-height:1.65;margin-top:8px;max-width:520px;margin-inline:auto;position:relative}
+.code-box{position:relative;display:flex;gap:9px;max-width:420px;margin:18px auto 4px}
+.code-box input{flex:1;text-align:center;font-family:'Archivo Black';font-size:18px;letter-spacing:3px;padding:14px;border-radius:11px;
+  background:#0A0C0F;border:1px dashed rgba(205,245,100,.5);color:var(--lime);text-transform:uppercase;min-width:0}
+.ref-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px;position:relative}
+.ref-status{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:18px;position:relative}
+.ref-status .s{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.ref-status .s b{display:block;font-family:'Archivo Black';font-size:19px;color:var(--lime)}
+.ref-status .s span{font-size:9.5px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:11px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.rule .ri{width:30px;height:30px;border-radius:9px;background:rgba(205,245,100,.07);border:1px solid rgba(205,245,100,.15);
+  display:grid;place-items:center;color:var(--lime);margin-bottom:10px}
+.rule b{display:block;color:var(--txt);margin-bottom:4px;font-size:11px;text-transform:uppercase;letter-spacing:.8px}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:14px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px;position:relative}
+.plan.hot{border-color:rgba(205,245,100,.45);box-shadow:0 0 0 1px rgba(205,245,100,.12),0 24px 60px rgba(0,0,0,.35)}
+.plan .ribbon{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--grad);color:#0A0B0E;font-size:9.5px;
+  font-weight:800;padding:6px 13px;border-radius:999px;text-transform:uppercase;letter-spacing:1px;white-space:nowrap}
+.plan .pname{font-family:'Archivo Black';font-size:19px;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.plan .price{font-family:'Archivo Black';font-size:36px;color:var(--lime);line-height:1;display:flex;align-items:baseline;gap:7px}
+.plan .price small{font-size:12px;color:var(--muted);font-family:Inter;font-weight:500}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:12.5px;flex:1}
+.plan li{display:flex;gap:8px;align-items:flex-start;color:#C7CDD7;line-height:1.5}
+.plan li .ic{color:var(--lime);width:15px;height:15px;margin-top:1px}
+.plan li.no{color:var(--dim)}
+.plan li.no .ic{color:var(--dim)}
+.plan .current{background:rgba(205,245,100,.08);color:var(--lime);border:1px solid rgba(205,245,100,.25);text-align:center;
+  padding:12px;border-radius:11px;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.6px;display:flex;align-items:center;justify-content:center;gap:7px}
+.plan-note{font-size:10.5px;color:var(--dim);text-align:center;margin-top:14px;line-height:1.6}
+
+/* account */
+.acct{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.panel h4{font-size:10.5px;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:7px}
+.avatar{width:58px;height:58px;border-radius:16px;background:var(--grad);display:grid;place-items:center;font-family:'Archivo Black';
+  font-size:23px;color:#0A0B0E;flex:0 0 auto}
+.list-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.list-row:last-child{border:none}
+.list-row>span:first-child{color:var(--muted)}
+.list-row b{text-align:right}
+.sub-badge{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;
+  padding:5px 9px;border-radius:7px;background:rgba(205,245,100,.08);color:var(--lime);border:1px solid rgba(205,245,100,.22)}
+.sub-badge.off{background:rgba(255,77,106,.08);color:var(--red);border-color:rgba(255,77,106,.25)}
+.legal-links{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.legal-links button{display:flex;align-items:center;gap:10px;padding:11px 2px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line);text-align:left}
+.legal-links button:last-child{border:none}
+.legal-links button:hover{color:var(--lime)}
+.legal-links .ic{margin-left:auto;width:14px;height:14px;color:var(--dim)}
+.btn-danger{border-color:rgba(255,77,106,.35);color:var(--red);background:rgba(255,77,106,.06)}
+.btn-danger:hover{border-color:var(--red);color:var(--red)}
+
+/* legal */
+.legal-body{display:grid;grid-template-columns:180px 1fr;gap:22px;margin-top:18px}
+.legal-nav{display:flex;flex-direction:column;gap:3px}
+.legal-nav button{text-align:left;padding:9px 11px;border-radius:9px;font-size:11.5px;color:var(--muted);font-weight:600}
+.legal-nav button.on{background:var(--card);color:var(--lime);box-shadow:inset 0 0 0 1px var(--line)}
+.legal-content{font-size:12.5px;line-height:1.75;color:#B9C0CB;max-height:56vh;overflow-y:auto;padding-right:6px}
+.legal-content h4{font-family:'Archivo Black';font-size:13.5px;color:var(--txt);text-transform:uppercase;margin:18px 0 7px;letter-spacing:.2px}
+.legal-content h4:first-child{margin-top:0}
+.legal-content p{margin-bottom:10px}
+.legal-content ul{margin:0 0 10px 16px}
+.legal-content li{margin-bottom:5px}
+.legal-content .note{background:var(--card);border-left:2px solid var(--orange);padding:11px 13px;border-radius:0 9px 9px 0;
+  font-size:11.5px;color:var(--muted);margin-top:14px}
+
+/* cookies */
+#cookieBanner{position:fixed;left:16px;right:16px;bottom:16px;z-index:70;background:rgba(18,21,26,.98);border:1px solid var(--line2);
+  border-radius:16px;padding:18px;box-shadow:0 24px 70px rgba(0,0,0,.6);max-width:980px;margin:0 auto;
+  display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;animation:up .3s ease}
+@keyframes up{from{transform:translateY(18px);opacity:0}}
+body.in-app #cookieBanner{bottom:88px}
+#cookieBanner h4{font-size:13px;display:flex;align-items:center;gap:8px;margin-bottom:5px}
+#cookieBanner p{font-size:11.5px;color:var(--muted);line-height:1.6;max-width:600px}
+#cookieBanner a{color:var(--lime);cursor:pointer;text-decoration:underline;white-space:nowrap}
+.cookie-btns{display:flex;gap:8px;flex-wrap:wrap}
+.switch-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.switch-row:last-of-type{border:none}
+.switch-row .sw-t b{display:block;font-size:12.5px;margin-bottom:3px}
+.switch-row .sw-t span{font-size:11px;color:var(--muted);line-height:1.5;display:block}
+.switch{position:relative;width:42px;height:24px;flex:0 0 auto;margin-top:2px}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch i{position:absolute;inset:0;border-radius:999px;background:#2A2F38;transition:.18s;cursor:pointer}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#8D95A3;transition:.18s}
+.switch input:checked+i{background:rgba(205,245,100,.85)}
+.switch input:checked+i::after{transform:translateX(18px);background:#0A0B0E}
+.switch input:disabled+i{opacity:.55;cursor:not-allowed}
+
+/* challenge detail */
+.opt-group{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.opt{background:var(--card);border:1.5px solid var(--line2);border-radius:12px;padding:13px;text-align:left;transition:.15s}
+.opt b{display:flex;align-items:center;gap:7px;font-size:12px;text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px}
+.opt small{color:var(--muted);font-size:11px;line-height:1.45;display:block}
+.opt.on{border-color:rgba(205,245,100,.6);background:rgba(205,245,100,.05)}
+.opt .ic{width:14px;height:14px;color:var(--lime)}
+.var-list{display:flex;flex-direction:column;gap:7px}
+.var-row{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.var-row .vn{flex:1;font-size:12.5px;font-weight:600}
+.var-row .vn small{display:block;color:var(--muted);font-weight:400;font-size:10.5px;margin-top:2px}
+.var-row input{width:70px;padding:8px;border-radius:8px;background:#0A0C0F;border:1px solid var(--line2);color:var(--lime);
+  font-weight:700;text-align:center;font-size:12.5px}
+.var-row input:disabled{color:var(--dim)}
+.var-row.locked{opacity:.5}
+.warn-line{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;color:var(--orange);background:rgba(255,107,53,.06);
+  border:1px solid rgba(255,107,53,.18);border-radius:10px;padding:10px 12px;margin-top:12px;line-height:1.5}
+
+/* camera */
+#cameraOverlay{position:fixed;inset:0;z-index:100;background:#060709;display:flex;flex-direction:column}
+.cam-top{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}
+.cam-title{font-family:'Archivo Black';font-size:14px;text-transform:uppercase}
+.cam-title small{display:block;font-family:Inter;font-size:11px;color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0;margin-top:3px}
+.cam-body{flex:1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;padding:14px;overflow-y:auto}
+.cam-view{position:relative;background:#0B0D11;border:1px solid var(--line2);border-radius:16px;overflow:hidden;min-height:280px;min-width:0;display:flex;align-items:center;justify-content:center}
+.cam-view::before{content:"";position:absolute;inset:16px;border:1px solid rgba(205,245,100,.1);border-radius:10px;z-index:1;pointer-events:none}
+.cam-view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cam-placeholder{position:relative;z-index:1;text-align:center;color:var(--muted);font-size:12.5px;padding:30px;line-height:1.7;width:100%;max-width:440px;overflow-wrap:anywhere}
+.cam-placeholder .big{width:58px;height:58px;border-radius:16px;background:rgba(205,245,100,.07);border:1px solid rgba(205,245,100,.16);
+  display:grid;place-items:center;color:var(--lime);margin:0 auto 14px}
+.skeleton{position:absolute;inset:0;z-index:0;background:
+  repeating-linear-gradient(0deg,transparent 0 46px,rgba(205,245,100,.035) 46px 47px),
+  repeating-linear-gradient(90deg,transparent 0 46px,rgba(205,245,100,.035) 46px 47px)}
+.rep-counter{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:3;text-align:center;
+  background:rgba(6,7,9,.72);backdrop-filter:blur(8px);border:1px solid var(--line2);border-radius:14px;padding:9px 24px}
+.rep-counter b{font-family:'Archivo Black';font-size:38px;color:var(--lime);line-height:1}
+.rep-counter span{display:block;font-size:9.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted)}
+.pose-flag{position:absolute;top:12px;right:12px;z-index:3;padding:8px 12px;border-radius:9px;font-size:11px;font-weight:600;
+  background:rgba(205,245,100,.12);color:var(--lime);border:1px solid rgba(205,245,100,.3);transition:.2s;max-width:240px}
+.pose-flag.bad{background:rgba(255,77,106,.12);color:var(--red);border-color:rgba(255,77,106,.35)}
+.cam-side{display:flex;flex-direction:column;gap:11px;min-width:0}
+.cam-side .panel{padding:15px}
+.cam-side .panel h4{margin-bottom:10px}
+.step{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}
+.step:last-child{border:none}
+.step .dot{width:21px;height:21px;border-radius:50%;background:#0A0C0F;border:1.5px solid var(--line2);display:grid;place-items:center;
+  font-size:10px;font-weight:800;color:var(--muted);flex:0 0 auto}
+.step .dot .ic{width:11px;height:11px}
+.step.on .dot{background:var(--grad);border-color:transparent;color:#0A0B0E}
+.step.done .dot{background:rgba(205,245,100,.16);border-color:var(--lime);color:var(--lime)}
+.step b{flex:1;font-weight:600}
+.step span{color:var(--muted);font-size:11px}
+.sim-pad{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.sim-pad .btn{padding:13px 6px;font-size:12px}
+.mode-switch{display:flex;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:3px;gap:3px}
+.mode-switch button{padding:8px 12px;border-radius:8px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;
+  color:var(--muted);display:flex;align-items:center;gap:6px}
+.mode-switch button .ic{width:13px;height:13px}
+.mode-switch button.on{background:var(--card2);color:var(--lime);box-shadow:inset 0 0 0 1px var(--line2)}
+.feedback-log{max-height:118px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;font-size:11.5px}
+.feedback-log div{padding:7px 9px;border-radius:7px;background:#0A0C0F;border-left:2px solid var(--lime);color:#B9C0CB;animation:fade .18s}
+.feedback-log div.bad{border-left-color:var(--red);color:#E8B9C2}
+
+/* toast */
+#toast{position:fixed;bottom:106px;left:50%;transform:translateX(-50%) translateY(16px);z-index:200;background:#14171C;
+  border:1px solid var(--line2);border-left:3px solid var(--lime);border-radius:11px;padding:13px 18px;font-size:12.5px;font-weight:600;
+  max-width:min(92vw,520px);opacity:0;pointer-events:none;transition:.22s;box-shadow:0 18px 50px rgba(0,0,0,.55);line-height:1.5}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.err{border-left-color:var(--red)}
+#toast.info{border-left-color:var(--blue)}
+
+@media(max-width:880px){
+  .focus{grid-template-columns:1fr}
+  .focus-right{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:14px}
+  .focus-right .btn{max-width:none;width:100%}
+  .focus-note{grid-column:1/-1;justify-content:center}
+  .coach{grid-template-columns:1fr}
+  .cam-body{grid-template-columns:minmax(0,1fr)}
+  .cam-placeholder{padding:34px 20px 132px}
+  .pose-flag{max-width:200px;font-size:10px;padding:7px 10px}
+  .acct{grid-template-columns:1fr}
+  .legal-body{grid-template-columns:1fr}
+  .legal-nav{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  .legal-nav button{white-space:nowrap}
+  #cookieBanner{grid-template-columns:1fr}
+  .auth-tabs{grid-template-columns:repeat(2,1fr)}
+  .page-head h2{font-size:23px}
+  .hero{padding-top:50px}
+  .focus-day b{font-size:44px}
+}
+@media(max-width:640px){
+  .nav{flex-wrap:wrap;row-gap:12px;padding:16px}
+  .logo{font-size:14px;gap:7px}
+  .logo-img{width:28px;height:28px;border-radius:8px}
+  .nav>div:last-child{margin-left:auto}
+  .appbar-in .logo{font-size:14px}
+  .appbar-in .logo-img{width:28px;height:28px}
+}
+@media(max-width:520px){
+  .opt-group{grid-template-columns:1fr}
+  .focus-right .btn{max-width:none}
+  .stats-row{gap:26px}
+}
+</style>
+</head>
+<body>
+<!-- ICON SPRITE -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M12 20V9"/><path d="M12 9C12 6 9.5 4 6 4c0 3.5 2.5 5 6 5Z"/><path d="M12 11c0-2.5 2-4.5 5-4.5 0 3-2 4.5-5 4.5Z"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h20"/><path d="m3 7 4 5 5-7 5 7 4-5v11H3z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="m6 4 14 8-14 8V4z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4c4-2 8 2 12 0v10c-4 2-8-2-12 0"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-6"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 16H3L12 3z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-dumbbell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+</svg>
+
+<!-- ============ LANDING ============ -->
+<div id="screen-landing" class="screen">
+  <nav class="nav">
+    <div class="logo"><img src="push365-logo.png" alt="POUSSE. ENCORE." class="logo-img"><span class="logo-word">POUSSE. <span>ENCORE.</span></span></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-quiet btn-sm" onclick="openAuth('login')">Connexion</button>
+      <button class="btn btn-primary btn-sm" onclick="openAuth('signup')">Créer un compte</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="kicker"><svg class="ic ic-sm"><use href="#i-camera"/></svg>Challenges face caméra</div>
+    <h1>365 jours pour<br>devenir une <em>machine</em><br>de pompes</h1>
+    <p>Un défi par jour, de 1 à 365 pompes. Enchaîne ou fragmente ton volume, fais valider ta réalisation face caméra, suis ta progression avec le Mini Coach et débloque les circuits Pro.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary" onclick="openAuth('signup')">Commencer gratuitement<svg class="ic ic-sm"><use href="#i-chevron"/></svg></button>
+      <button class="btn btn-ghost" onclick="openAuth('login')">J'ai déjà un compte</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><b>365</b><span>Jours de défis</span></div>
+      <div class="stat"><b>20+</b><span>Variantes</span></div>
+      <div class="stat"><b>3</b><span>Offres</span></div>
+      <div class="stat"><b>0</b><span>Skip autorisé</span></div>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="t"><div class="ti"><svg class="ic"><use href="#i-layers"/></svg></div><b>Fragmenté ou Enchaîné</b><p>Choisis chaque jour : répartir le volume en séries, ou tout enchaîner d'un bloc. Modifiable à tout moment.</p></div>
+    <div class="t"><div class="ti"><svg class="ic"><use href="#i-activity"/></svg></div><b>Mini Coach intégré</b><p>Historique des séances, courbe de progression et conseils techniques ciblés sur ta posture.</p></div>
+    <div class="t"><div class="ti"><svg class="ic"><use href="#i-gift"/></svg></div><b>Parrainage Max</b><p>Parraine un ami vers l'offre Avancé et reçois l'offre Max offerte, avec règles anti-abus.</p></div>
+    <div class="t"><div class="ti"><svg class="ic"><use href="#i-shield"/></svg></div><b>Défis Pro verrouillés</b><p>Aucun skip : toutes les variantes du circuit doivent être réalisées pour valider.</p></div>
+  </div>
+
+  <footer class="footer">
+    <div>© 2026 POUSSE. ENCORE. — Prototype de démonstration.</div>
+    <nav>
+      <a onclick="openLegal('cgv')">CGV</a>
+      <a onclick="openLegal('confidentialite')">Confidentialité</a>
+      <a onclick="openLegal('cookies')">Cookies</a>
+      <a onclick="openLegal('mentions')">Mentions légales</a>
+      <a onclick="openLegal('resiliation')">Résiliation & remboursement</a>
+    </nav>
+  </footer>
+</div>
+
+<!-- ============ AUTH ============ -->
+<div id="authModal" class="overlay hidden">
+  <div class="modal">
+    <button class="close-x" onclick="closeAuth()"><svg class="ic ic-sm"><use href="#i-x"/></svg></button>
+    <img src="push365-logo.png" alt="" class="auth-logo">
+    <h3 id="authTitle">Créer un compte</h3>
+    <div class="sub" id="authSub">Rejoins le challenge 365 dès maintenant.</div>
+    <div class="auth-tabs">
+      <button class="on" data-m="email" onclick="authMode('email')">Email</button>
+      <button data-m="google" onclick="authMode('google')">Google</button>
+      <button data-m="call" onclick="authMode('call')">Appel</button>
+      <button data-m="id" onclick="authMode('id')">ID + MDP</button>
+    </div>
+    <div id="authPane"></div>
+    <p style="font-size:10.5px;color:var(--dim);margin-top:16px;line-height:1.6;text-align:center">
+      En continuant, tu acceptes les <a style="color:var(--muted);text-decoration:underline;cursor:pointer" onclick="openLegal('cgv')">CGV</a>
+      et la <a style="color:var(--muted);text-decoration:underline;cursor:pointer" onclick="openLegal('confidentialite')">politique de confidentialité</a>.</p>
+  </div>
+</div>
+
+<!-- ============ ONBOARDING ============ -->
+<div id="screen-onboarding" class="screen hidden">
+  <div class="ob-card">
+    <div class="ob-icon" id="obIcon"></div>
+    <div class="ob-dots" id="obDots"></div>
+    <h2 id="obTitle"></h2>
+    <p id="obText"></p>
+    <div class="ob-actions" style="margin-top:30px">
+      <button class="btn btn-quiet" onclick="skipOnboarding()">Passer</button>
+      <button class="btn btn-primary" id="obNext" onclick="nextOb()">Suivant<svg class="ic ic-sm"><use href="#i-chevron"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="screen-app" class="screen hidden">
+  <header class="appbar">
+    <div class="appbar-in">
+      <div class="logo"><img src="push365-logo.png" alt="POUSSE. ENCORE." class="logo-img"><span class="logo-word">POUSSE. <span>ENCORE.</span></span></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="plan-tag"><svg class="ic ic-sm" style="color:var(--lime)"><use href="#i-crown"/></svg>Offre <b id="planTag">Base</b></div>
+        <button class="btn btn-quiet btn-sm" onclick="switchTab('compte')" aria-label="Compte"><svg class="ic ic-sm"><use href="#i-user"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- DÉFIS -->
+    <section class="tab-pane on" id="tab-defis">
+      <div class="page-head">
+        <div><h2>Mes défis</h2><p>Configure, lance et valide tes séances face caméra.</p></div>
+        <div class="chip orange"><svg class="ic"><use href="#i-flame"/></svg><span id="streakChip">Série : 0 jours</span></div>
+      </div>
+
+      <div id="focus365"></div>
+
+      <div class="toolbar">
+        <div class="filters" id="filters">
+          <button class="on" data-f="all" onclick="setFilter('all')">Tous<em id="c-all"></em></button>
+          <button data-f="base" onclick="setFilter('base')">Base<em id="c-base"></em></button>
+          <button data-f="avance" onclick="setFilter('avance')">Avancé<em id="c-avance"></em></button>
+          <button data-f="max" onclick="setFilter('max')">Pro<em id="c-max"></em></button>
+        </div>
+        <div class="count" id="filterCount"></div>
+      </div>
+      <div class="grid" id="challengeGrid"></div>
+
+      <div id="coachSection">
+        <div class="sec-title"><h3><svg class="ic"><use href="#i-activity"/></svg> Mini Coach</h3><span class="chip blue">Avancé +</span></div>
+        <div class="coach">
+          <div class="head">
+            <div><h3>Ta progression</h3><p>Suivi des séances et conseils posturaux ciblés.</p></div>
+            <div style="display:flex;gap:7px">
+              <button class="btn btn-quiet btn-sm" onclick="coachTip(-1)" aria-label="Conseil précédent"><svg class="ic ic-sm" style="transform:rotate(180deg)"><use href="#i-chevron"/></svg></button>
+              <button class="btn btn-quiet btn-sm" onclick="coachTip(1)" aria-label="Conseil suivant"><svg class="ic ic-sm"><use href="#i-chevron"/></svg></button>
+            </div>
+          </div>
+          <div>
+            <div class="kpis" id="coachKpis"></div>
+            <div class="sec-title" style="margin:22px 0 6px"><h3 style="font-size:12px">Activité 7 jours</h3></div>
+            <div class="bars" id="coachBars"></div>
+            <div style="height:20px"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="tip" id="coachTip"></div>
+            <div>
+              <div class="sec-title" style="margin:0 0 9px"><h3 style="font-size:12px">Historique des séances</h3></div>
+              <div class="hist" id="coachHist"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARRAINAGE -->
+    <section class="tab-pane" id="tab-parrainage">
+      <div class="page-head"><div><h2>Parrainage</h2><p>Parraine, et fais-toi offrir l'abonnement Max.</p></div></div>
+      <div class="ref-hero">
+        <span class="chip"><svg class="ic"><use href="#i-gift"/></svg>Offre Max offerte</span>
+        <h3>Ton code de parrain unique</h3>
+        <p>Si un filleul souscrit l'abonnement <b style="color:var(--lime)">Avancé</b> (payant) via ton code, tu reçois l'abonnement <b style="color:var(--orange)">Max</b> offert.</p>
+        <div class="code-box">
+          <input id="refCode" readonly value="">
+          <button class="btn btn-primary" onclick="copyCode()"><svg class="ic ic-sm"><use href="#i-copy"/></svg>Copier</button>
+        </div>
+        <div class="ref-status" id="refStatus"></div>
+        <div class="ref-actions">
+          <button class="btn btn-ghost btn-sm" onclick="simulateFilleul()"><svg class="ic ic-sm"><use href="#i-play"/></svg>Simuler : filleul souscrit l'Avancé</button>
+          <button class="btn btn-quiet btn-sm" onclick="simulateFilleulAbuse()"><svg class="ic ic-sm"><use href="#i-alert"/></svg>Simuler un abus</button>
+        </div>
+      </div>
+      <div class="sec-title"><h3><svg class="ic"><use href="#i-shield"/></svg> Règles & anti-abus</h3></div>
+      <div class="rules">
+        <div class="rule"><div class="ri"><svg class="ic"><use href="#i-key"/></svg></div><b>Code unique par parrain</b>Un code personnel, non transférable et régénérable uniquement par le support.</div>
+        <div class="rule"><div class="ri"><svg class="ic"><use href="#i-user"/></svg></div><b>Usage unique par filleul</b>Chaque filleul ne peut utiliser qu'un seul code, une seule fois, sur un compte vérifié.</div>
+        <div class="rule"><div class="ri"><svg class="ic"><use href="#i-card"/></svg></div><b>Nouvelle souscription payante</b>Déclenchement uniquement sur un premier paiement validé de l'offre Avancé (essai, remboursement ou code promo non éligibles).</div>
+        <div class="rule"><div class="ri"><svg class="ic"><use href="#i-crown"/></svg></div><b>Parrain éligible = Max</b>Seul un utilisateur en offre Max au moment de la conversion reçoit le Max offert.</div>
+        <div class="rule"><div class="ri"><svg class="ic"><use href="#i-shield"/></svg></div><b>Anti-fraude</b>Comptes multiples, paiements repris ou chargeback : la récompense est révoquée.</div>
+        <div class="rule"><div class="ri"><svg class="ic"><use href="#i-clock"/></svg></div><b>Créditation sous 24 h</b>Max est activé après confirmation du paiement, pour la durée restante du mois en cours.</div>
+      </div>
+    </section>
+
+    <!-- OFFRES -->
+    <section class="tab-pane" id="tab-offres">
+      <div class="page-head"><div><h2>Les offres</h2><p>Base gratuit, Avancé pour progresser, Max pour tout débloquer.</p></div></div>
+      <div class="plans" id="plansGrid"></div>
+      <p class="plan-note">Abonnements sans engagement, renouvellement automatique mensuel. Résiliation en un clic depuis ton compte, effective à la fin de la période en cours.<br>
+        Prix TTC. Droit de rétractation de 14 jours applicable aux nouveaux abonnés particuliers (voir <a style="color:var(--lime);cursor:pointer;text-decoration:underline" onclick="openLegal('resiliation')">résiliation & remboursement</a>).</p>
+
+      <div class="sec-title"><h3><svg class="ic"><use href="#i-gift"/></svg> Utiliser un code parrain</h3></div>
+      <div class="panel">
+        <p style="font-size:12.5px;color:var(--muted);line-height:1.65;margin-bottom:13px">
+          Colle le code d'un parrain avant de souscrire l'<b style="color:var(--lime)">Avancé</b>. Si le parrain est en offre Max,
+          il recevra son abonnement Max offert après validation de ton paiement. Un seul code par compte.</p>
+        <div class="row">
+          <div class="field" style="margin:0;flex:2"><input id="sponsorInput" placeholder="Ex : MAX-7K2Q9X" style="text-transform:uppercase"></div>
+          <button class="btn btn-ghost" onclick="applySponsorCode()" style="flex:1">Appliquer</button>
+        </div>
+        <div id="sponsorMsg" style="font-size:12px;margin-top:10px;color:var(--muted);line-height:1.5"></div>
+      </div>
+    </section>
+
+    <!-- COMPTE -->
+    <section class="tab-pane" id="tab-compte">
+      <div class="page-head"><div><h2>Mon compte</h2><p>Profil, abonnement et confidentialité.</p></div></div>
+      <div class="acct">
+        <div class="panel">
+          <h4><svg class="ic ic-sm"><use href="#i-user"/></svg> Profil</h4>
+          <div style="display:flex;gap:14px;align-items:center;margin-bottom:14px">
+            <div class="avatar" id="acctAvatar">U</div>
+            <div><div style="font-weight:700;font-size:16px" id="acctName">—</div>
+              <div style="color:var(--muted);font-size:12px;margin-top:3px" id="acctMail">—</div></div>
+          </div>
+          <div class="list-row"><span>Méthode de connexion</span><b id="acctMethod">—</b></div>
+          <div class="list-row"><span>Offre active</span><span class="chip" id="acctPlan">Base</span></div>
+          <div class="list-row"><span>Code parrain</span><b id="acctCode" style="color:var(--lime)">—</b></div>
+          <div class="list-row"><span>Séances face caméra</span><b id="acctSessions">0</b></div>
+          <div class="list-row"><span>Pompes totales</span><b id="acctReps">0</b></div>
+          <div class="list-row"><span>Progression 365</span><b id="acctDay">Jour 1</b></div>
+          <div class="list-row"><span>Défis complétés</span><b id="acctDone">0</b></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="panel">
+            <h4><svg class="ic ic-sm"><use href="#i-card"/></svg> Abonnement & facturation</h4>
+            <div class="list-row"><span>Formule</span><b id="subPlan">Base — gratuit</b></div>
+            <div class="list-row"><span>Statut</span><span id="subStatus" class="sub-badge"><svg class="ic"><use href="#i-check"/></svg>Actif</span></div>
+            <div class="list-row"><span id="subDateLabel">Prochain renouvellement</span><b id="subDate">—</b></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+              <button class="btn btn-ghost btn-sm" onclick="openManageSub()"><svg class="ic ic-sm"><use href="#i-settings"/></svg>Gérer l'abonnement</button>
+              <button class="btn btn-quiet btn-sm" onclick="switchTab('offres')">Changer d'offre</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h4><svg class="ic ic-sm"><use href="#i-shield"/></svg> Confidentialité & légal</h4>
+            <div class="legal-links">
+              <button onclick="openLegal('cgv')">Conditions générales de vente<svg class="ic"><use href="#i-chevron"/></svg></button>
+              <button onclick="openLegal('confidentialite')">Politique de confidentialité<svg class="ic"><use href="#i-chevron"/></svg></button>
+              <button onclick="openCookieSettings()">Paramètres des cookies<svg class="ic"><use href="#i-chevron"/></svg></button>
+              <button onclick="openLegal('resiliation')">Résiliation & remboursement<svg class="ic"><use href="#i-chevron"/></svg></button>
+              <button onclick="openLegal('mentions')">Mentions légales<svg class="ic"><use href="#i-chevron"/></svg></button>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+              <button class="btn btn-quiet btn-sm" onclick="logout()"><svg class="ic ic-sm"><use href="#i-logout"/></svg>Se déconnecter</button>
+              <button class="btn btn-danger btn-sm" onclick="resetData()"><svg class="ic ic-sm"><use href="#i-refresh"/></svg>Réinitialiser la démo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <div class="tabbar-in">
+      <button class="on" data-tab="defis" onclick="switchTab('defis')"><svg class="ic"><use href="#i-dumbbell"/></svg>Défis</button>
+      <button data-tab="parrainage" onclick="switchTab('parrainage')"><svg class="ic"><use href="#i-gift"/></svg>Parrainage</button>
+      <button data-tab="offres" onclick="switchTab('offres')"><svg class="ic"><use href="#i-bolt"/></svg>Offres</button>
+      <button data-tab="compte" onclick="switchTab('compte')"><svg class="ic"><use href="#i-user"/></svg>Compte</button>
+    </div>
+  </nav>
+</div>
+
+<!-- ============ LEGAL ============ -->
+<div id="legalModal" class="overlay hidden">
+  <div class="modal wide">
+    <button class="close-x" onclick="closeLegal()"><svg class="ic ic-sm"><use href="#i-x"/></svg></button>
+    <h3>Informations légales</h3>
+    <div class="sub">POUSSE. ENCORE. — prototype de démonstration. Textes indicatifs, non contractuels.</div>
+    <div class="legal-body">
+      <nav class="legal-nav" id="legalNav"></nav>
+      <div class="legal-content" id="legalContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ COOKIES ============ -->
+<div id="cookieBanner" class="hidden">
+  <div>
+    <h4><svg class="ic ic-sm" style="color:var(--lime)"><use href="#i-shield"/></svg>Cookies & confidentialité</h4>
+    <p>Nous utilisons des cookies essentiels au fonctionnement du service, et — avec ton accord — des cookies de mesure d'audience, de personnalisation et de marketing. Tu peux modifier ton choix à tout moment. <a onclick="openLegal('cookies')">En savoir plus</a></p>
+  </div>
+  <div class="cookie-btns">
+    <button class="btn btn-quiet btn-sm" onclick="consentAll(false)">Tout refuser</button>
+    <button class="btn btn-ghost btn-sm" onclick="openCookieSettings()">Personnaliser</button>
+    <button class="btn btn-primary btn-sm" onclick="consentAll(true)">Tout accepter</button>
+  </div>
+</div>
+
+<div id="cookieModal" class="overlay hidden">
+  <div class="modal">
+    <button class="close-x" onclick="closeCookieSettings()"><svg class="ic ic-sm"><use href="#i-x"/></svg></button>
+    <h3>Paramètres des cookies</h3>
+    <div class="sub">Choisis les finalités autorisées. Les cookies essentiels restent toujours actifs.</div>
+    <div style="margin-top:16px">
+      <div class="switch-row">
+        <div class="sw-t"><b>Essentiels</b><span>Authentification, sécurité, mémorisation de tes préférences. Toujours actifs.</span></div>
+        <label class="switch"><input type="checkbox" checked disabled><i></i></label>
+      </div>
+      <div class="switch-row">
+        <div class="sw-t"><b>Mesure d'audience</b><span>Statistiques anonymisées pour améliorer les parcours et les défis.</span></div>
+        <label class="switch"><input type="checkbox" id="ckAnalytics"><i></i></label>
+      </div>
+      <div class="switch-row">
+        <div class="sw-t"><b>Personnalisation</b><span>Mémorisation de tes réglages, recommandations de variantes et rappels.</span></div>
+        <label class="switch"><input type="checkbox" id="ckPersonalization"><i></i></label>
+      </div>
+      <div class="switch-row">
+        <div class="sw-t"><b>Marketing</b><span>Offres et parrainage ciblés. Aucun partage de tes données de séance.</span></div>
+        <label class="switch"><input type="checkbox" id="ckMarketing"><i></i></label>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:20px">
+      <button class="btn btn-ghost btn-sm" style="flex:1" onclick="consentAll(false)">Tout refuser</button>
+      <button class="btn btn-primary btn-sm" style="flex:1" onclick="saveCookieSettings()">Enregistrer mes choix</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SUBSCRIPTION ============ -->
+<div id="subModal" class="overlay hidden">
+  <div class="modal" style="max-width:520px">
+    <button class="close-x" onclick="closeManageSub()"><svg class="ic ic-sm"><use href="#i-x"/></svg></button>
+    <div id="subContent"></div>
+  </div>
+</div>
+
+<!-- ============ CHALLENGE DETAIL ============ -->
+<div id="detailModal" class="overlay hidden">
+  <div class="modal wide">
+    <button class="close-x" onclick="closeDetail()"><svg class="ic ic-sm"><use href="#i-x"/></svg></button>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<!-- ============ CAMERA ============ -->
+<div id="cameraOverlay" class="hidden">
+  <div class="cam-top">
+    <div class="cam-title" id="camTitle">—<small id="camSubtitle">—</small></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <div class="mode-switch">
+        <button id="modeSim" class="on" onclick="setCamMode('sim')"><svg class="ic"><use href="#i-play"/></svg>Simulation</button>
+        <button id="modeReal" onclick="setCamMode('real')"><svg class="ic"><use href="#i-camera"/></svg>Caméra</button>
+      </div>
+      <button class="btn btn-quiet btn-sm" onclick="stopSession(true)">Quitter</button>
+    </div>
+  </div>
+  <div class="cam-body">
+    <div class="cam-view" id="camView">
+      <div class="skeleton"></div>
+      <video id="camVideo" class="hidden" autoplay playsinline muted></video>
+      <div class="cam-placeholder" id="camPlaceholder">
+        <div class="big"><svg class="ic ic-xl"><use href="#i-play"/></svg></div>
+        Mode simulation actif.<br>Appuie sur les contrôles pour compter tes répétitions.<br>
+        Bascule en <b style="color:var(--txt)">Caméra</b> pour activer l'appareil.
+      </div>
+      <div class="pose-flag" id="poseFlag">Posture OK</div>
+      <div class="rep-counter"><b id="repNum">0</b><span id="repLabel">Répétitions</span></div>
+    </div>
+    <div class="cam-side">
+      <div class="panel">
+        <h4>Progression du défi</h4>
+        <div id="camSteps"></div>
+      </div>
+      <div class="panel" id="simPanel">
+        <h4>Contrôles simulation</h4>
+        <div class="sim-pad">
+          <button class="btn btn-primary" onclick="addRep(1)"><svg class="ic ic-sm"><use href="#i-plus"/></svg>1 pompe</button>
+          <button class="btn btn-ghost" onclick="addRep(5)"><svg class="ic ic-sm"><use href="#i-plus"/></svg>5 pompes</button>
+          <button class="btn btn-ghost" onclick="toggleAuto()" id="autoBtn"><svg class="ic ic-sm"><use href="#i-play"/></svg>Auto</button>
+          <button class="btn btn-ghost" onclick="postureCheck()"><svg class="ic ic-sm"><use href="#i-scan"/></svg>Posture</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h4>Retours du coach</h4>
+        <div class="feedback-log" id="feedbackLog"></div>
+      </div>
+      <button class="btn btn-primary btn-block" id="validateBtn" onclick="validateStep()"><svg class="ic ic-sm"><use href="#i-check"/></svg>Valider l'étape</button>
+      <button class="btn btn-ghost btn-block" id="finishBtn" onclick="finishChallenge()"><svg class="ic ic-sm"><use href="#i-flag"/></svg>Valider le défi complet</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* =========================================================
+   POUSSE. ENCORE. — prototype SaaS (vanilla JS)
+   ========================================================= */
+const LS = 'push365_state_v2';
+const I = (n, cls='') => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+
+/* ---------- données ---------- */
+const CHALLENGES = [
+  { id:'c365', name:'365 Jours', tier:'base', icon:'calendar', kind:'365',
+    desc:"Jour 1 = 1 pompe … Jour 365 = 365 pompes. Bascule à tout moment entre le mode Fragmenté et le mode Enchaîné.",
+    tags:['Base','Quotidien'] },
+  { id:'beginner', name:'Débutant', tier:'base', icon:'sprout', kind:'beginner',
+    desc:"Enchaînement : 5 pompes normales + 5 pompes écartées + 5 pompes de ta variante au choix.",
+    tags:['Base','Enchaînement'] },
+  { id:'adv', name:'Niveau Avancé', tier:'avance', icon:'rocket', kind:'circuit',
+    desc:"Première montée en intensité : volume soutenu et variantes intermédiaires enchaînées, sans skip.",
+    tags:['Avancé'],
+    variants:[{n:'Pompes normales',r:15},{n:'Pompes écartées',r:12},{n:'Pompes diamant',r:10},{n:'Pompes pieds surélevés',r:10}] },
+  { id:'confirm', name:'Niveau Confirmé', tier:'avance', icon:'flame', kind:'circuit',
+    desc:"Intensité élevée : tempo, séries denses et variantes exigeantes. Le Mini Coach analyse ta régularité.",
+    tags:['Avancé','Intensité'],
+    variants:[{n:'Pompes écartées',r:20},{n:'Pompes archer',r:8},{n:'Pompes sphinx',r:12},{n:'Pompes déclinées',r:12},{n:'Pompes claquées',r:8}] },
+  { id:'pro1', name:'Pro 1 · Force Pure', tier:'max', icon:'bolt', kind:'circuit',
+    desc:"Circuit Pro : puissance maximale, toutes les variantes obligatoires.",
+    tags:['Max','Pro'],
+    variants:[{n:'Pompes normales',r:25},{n:'Pompes diamant',r:15},{n:'Pompes archer',r:10,unlockAt:2},{n:'Pompes lestées',r:8,unlockAt:4}] },
+  { id:'pro2', name:'Pro 2 · Explosivité', tier:'max', icon:'target', kind:'circuit',
+    desc:"Explosivité et plyométrie : aucune variante ne peut être sautée.",
+    tags:['Max','Pro'],
+    variants:[{n:'Pompes sautées',r:12},{n:'Pompes claquées',r:10},{n:'Pompes sautées mains levées',r:8,unlockAt:2},{n:'Pompes écartées explosives',r:12,unlockAt:4}] },
+  { id:'pro3', name:'Pro 3 · Endurance', tier:'max', icon:'repeat', kind:'circuit',
+    desc:"Hold long et volume : le catalogue complet de variantes en une seule validation.",
+    tags:['Max','Pro'],
+    variants:[{n:'Pompes normales',r:30},{n:'Pompes écartées',r:20},{n:'Pompes sphinx',r:15},{n:'Pompes déclinées',r:15,unlockAt:2},{n:'Pompes diamant',r:12,unlockAt:4},{n:'Pompes archer',r:8,unlockAt:6}] }
+];
+
+const PLANS = {
+  base:   { name:'Base',    price:'0 €',    period:'pour toujours', icon:'user',
+    feats:['Challenge 365 Jours (Fragmenté / Enchaîné)','Challenge Débutant','Écran Face Caméra + simulation','Suivi de progression de base'],
+    no:['Niveaux Avancé & Confirmé','Mini Coach','Défis Pro','Catalogue étendu de variantes'] },
+  avance: { name:'Avancé',  price:'9,99 €', period:'/ mois', icon:'rocket',
+    feats:['Tout le Base inclus','Défi Niveau Avancé','Défi Niveau Confirmé','Mini Coach : historique & progression','Conseils posturaux ciblés'],
+    no:['Les 3 défis Pro','Catalogue complet de variantes'] },
+  max:    { name:'Max',     price:'19,99 €', period:'/ mois', icon:'crown',
+    feats:['Tout l\'Avancé inclus','Les 3 défis Pro','Catalogue élargi de variantes','Réglage des reps par variante','Parrainage : Max offert','Accès anticipé aux nouveaux défis'],
+    no:[] }
+};
+
+const TIPS = [
+  ['Corps aligné','Maintiens une ligne droite épaules–hanches–talons. Si les hanches tombent, réduis le volume et refais la série avec un gainage strict.'],
+  ['Amplitude complète','Descends jusqu\'à ce que la poitrine frôle le sol, coudes à environ 45°. Une amplitude courte fausse le comptage et réduit le travail des pectoraux.'],
+  ['Respiration','Inspire à la descente, expire à la montée. Bloquer sa respiration fait chuter la performance en fin de série.'],
+  ['Séries fragmentées','En mode Fragmenté, répartis équitablement le volume : trois séries de 14 valent mieux qu\'une série de 42 si la technique se dégrade.'],
+  ['Progression 365','N\'avance jamais de plus d\'un jour. Si tu sautes une journée, refais-la avant de passer à la suivante pour garder un streak honnête.'],
+  ['Échauffement','30 secondes de shoulder taps et 5 pompes lentes avant le défi : tu protèges tes épaules et gagnes en régularité.']
+];
+
+const LEGAL = {
+  cgv:{ label:'CGV', title:'Conditions générales de vente', html:`
+    <h4>1. Objet</h4><p>Les présentes conditions encadrent la fourniture du service numérique Pousse Encore : accès à des challenges de pompes, à un écran de réalisation face caméra et à des contenus d'accompagnement.</p>
+    <h4>2. Offres et prix</h4><ul><li><b>Base</b> : gratuit, accès aux challenges 365 Jours et Débutant.</li>
+    <li><b>Avancé</b> : 9,99 € TTC / mois — niveaux Avancé et Confirmé, Mini Coach.</li>
+    <li><b>Max</b> : 19,99 € TTC / mois — offre Avancé, 3 défis Pro, catalogue de variantes et parrainage.</li></ul>
+    <p>Les prix sont affichés TTC. Le paiement est effectué par carte bancaire via un prestataire sécurisé.</p>
+    <h4>3. Durée et renouvellement</h4><p>Les abonnements sont souscrits sans engagement de durée et se renouvellent automatiquement chaque mois à la date anniversaire, jusqu'à résiliation.</p>
+    <h4>4. Résiliation</h4><p>La résiliation est disponible à tout moment depuis l'espace Compte, rubrique « Gérer l'abonnement ». Elle prend effet à la fin de la période déjà payée ; aucun prélèvement ultérieur n'est effectué.</p>
+    <h4>5. Droit de rétractation</h4><p>Conformément aux articles L.221-18 et suivants du Code de la consommation, le consommateur dispose de 14 jours à compter de la souscription pour exercer son droit de rétractation, sans justification.</p>
+    <p>Pour un contenu numérique fourni immédiatement, ce droit peut être exercé dans ce délai ; l'accès est alors interrompu et le remboursement effectué sous 14 jours.</p>
+    <h4>6. Obligations de l'utilisateur</h4><p>L'utilisateur s'engage à pratiquer dans des conditions de sécurité adaptées à son état de santé et à consulter un professionnel en cas de doute. Le service ne constitue pas un avis médical.</p>
+    <div class="note">Prototype de démonstration : ces textes sont indicatifs et ne constituent pas un engagement contractuel réel.</div>`},
+  confidentialite:{ label:'Confidentialité', title:'Politique de confidentialité', html:`
+    <h4>Données collectées</h4><ul><li>Identité et coordonnées (email, téléphone) pour la création de compte.</li>
+    <li>Données d'usage : séances, répétitions, défis complétés, historique.</li>
+    <li>Données techniques : type d'appareil, journaux de connexion.</li></ul>
+    <h4>Finalités et bases légales</h4><ul><li>Fourniture du service (exécution du contrat).</li>
+    <li>Amélioration du produit et mesure d'audience (consentement).</li>
+    <li>Communications marketing et parrainage (consentement, retirable à tout moment).</li></ul>
+    <h4>Vidéo et caméra</h4><p>L'accès à la caméra est facultatif et déclenché uniquement par l'utilisateur. Dans ce prototype, le flux vidéo reste local : aucune image n'est transmise ni stockée sur un serveur.</p>
+    <h4>Durée de conservation</h4><p>Données de compte conservées pendant la durée de l'abonnement, puis 12 mois pour des raisons comptables et légales. Les données de séance sont supprimables à tout moment.</p>
+    <h4>Tes droits</h4><p>Accès, rectification, effacement, limitation, opposition et portabilité : demande à privacy@pousse-encore.example. Réclamation possible auprès de la CNIL.</p>
+    <div class="note">Aucune donnée réelle n'est collectée dans cette démonstration : tout est stocké localement dans ton navigateur.</div>`},
+  cookies:{ label:'Cookies', title:'Cookies & traceurs', html:`
+    <h4>Ce que nous utilisons</h4><ul><li><b>Essentiels</b> : session, sécurité, mémorisation des préférences. Ils ne nécessitent pas de consentement.</li>
+    <li><b>Mesure d'audience</b> : statistiques agrégées pour améliorer les parcours.</li>
+    <li><b>Personnalisation</b> : réglages, recommandations de variantes, rappels.</li>
+    <li><b>Marketing</b> : offres et parrainage ciblés.</li></ul>
+    <h4>Gestion du consentement</h4><p>Le bandeau de cookies permet d'accepter, refuser ou personnaliser. Ton choix est conservé localement et peut être modifié à tout moment via « Paramètres des cookies » (pied de page ou espace Compte).</p>
+    <h4>Durée</h4><p>Le choix de consentement est conservé 6 mois maximum, puis demandé à nouveau.</p>
+    <div class="note">Tu peux aussi configurer ton navigateur pour bloquer les cookies, au risque de dégrader certaines fonctionnalités.</div>`},
+  mentions:{ label:'Mentions légales', title:'Mentions légales', html:`
+    <h4>Éditeur</h4><p>Pousse Encore SAS — 12 rue de l'Effort, 75011 Paris, France.<br>Capital social : 10 000 € — RCS Paris 000 000 000 — TVA : FR00000000000.<br>Contact : hello@pousse-encore.example</p>
+    <h4>Directeur de la publication</h4><p>Le représentant légal de Pousse Encore SAS.</p>
+    <h4>Hébergement</h4><p>Hébergeur : Example Cloud SAS — 8 avenue du Datacenter, 69000 Lyon.<br>Les données de démonstration restent dans le navigateur de l'utilisateur.</p>
+    <h4>Propriété intellectuelle</h4><p>Les marques, textes, interfaces et éléments graphiques sont la propriété de Pousse Encore SAS. Toute reproduction non autorisée est interdite.</p>
+    <div class="note">Coordonnées fictives, utilisées uniquement pour ce prototype.</div>`},
+  resiliation:{ label:'Résiliation', title:'Résiliation & remboursement', html:`
+    <h4>Résilier en un clic</h4><p>Depuis l'espace <b>Compte → Gérer l'abonnement</b>, clique sur « Résilier l'abonnement ». La résiliation prend effet à la fin de la période en cours : l'accès reste actif jusqu'à cette date, sans nouveau prélèvement.</p>
+    <h4>Remboursement — droit de rétractation</h4><p>Tu disposes de <b>14 jours</b> à compter de la souscription pour demander un remboursement intégral, sans justification, conformément au Code de la consommation.</p>
+    <p>Passé ce délai, les sommes déjà versées ne sont pas remboursées au titre de la période en cours ; la résiliation empêche uniquement les renouvellements futurs.</p>
+    <h4>Cas particuliers</h4><ul><li>Double prélèvement ou erreur de facturation : remboursement intégral après vérification.</li>
+    <li>Offre non conforme ou indisponibilité prolongée : remboursement au prorata.</li>
+    <li>Récompense de parrainage en cas de remboursement du filleul : la récompense Max est révoquée.</li></ul>
+    <h4>Comment demander</h4><p>Depuis <b>Gérer l'abonnement → Demander un remboursement</b>, ou par email à billing@pousse-encore.example. Traitement sous 14 jours ouvrés sur le moyen de paiement d'origine.</p>
+    <div class="note">Prototype : les actions sont simulées, aucun paiement réel n'est effectué.</div>`}
+};
+
+/* ---------- état ---------- */
+const DEF_STATE = () => ({
+  user:null, plan:'base', obDone:false,
+  day:1, dayDone:[], mode365:'fragmente', series365:3, beginnerType:'diamant',
+  progress:{}, sessions:[], tipIndex:0,
+  refCode:'MAX-'+Math.random().toString(36).slice(2,8).toUpperCase(),
+  refUsed:false, refEarned:false, refConversions:0, sponsorApplied:null,
+  consent:null, subscription:null, filter:'all'
+});
+let S = load();
+function load(){ try{ const r=localStorage.getItem(LS); return r?Object.assign(DEF_STATE(),JSON.parse(r)):DEF_STATE(); }catch(e){ return DEF_STATE(); } }
+function save(){ try{ localStorage.setItem(LS,JSON.stringify(S)); }catch(e){} }
+function planRank(p){ return p==='max'?2:p==='avance'?1:0; }
+function canAccess(tier){ return planRank(S.plan)>=planRank(tier); }
+
+let toastT;
+function toast(msg,type){ const t=document.getElementById('toast'); t.innerHTML=msg;
+  t.className='show'+(type?' '+type:''); clearTimeout(toastT); toastT=setTimeout(()=>t.className='',3600); }
+
+/* ---------- navigation ---------- */
+function show(id){ ['screen-landing','screen-onboarding','screen-app'].forEach(s=>document.getElementById(s).classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden'); document.body.classList.toggle('in-app',id==='screen-app'); window.scrollTo(0,0); }
+
+function openAuth(kind){
+  document.getElementById('authModal').classList.remove('hidden');
+  document.getElementById('authTitle').textContent = kind==='login'?'Se connecter':'Créer un compte';
+  document.getElementById('authSub').textContent = kind==='login'?'Content de te revoir.':'Rejoins le challenge 365 dès maintenant.';
+  authMode('email');
+}
+function closeAuth(){ document.getElementById('authModal').classList.add('hidden'); }
+function authMode(m){
+  document.querySelectorAll('.auth-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  const p=document.getElementById('authPane');
+  if(m==='email') p.innerHTML=`
+    <div class="field"><label>Adresse email</label><input id="aMail" type="email" placeholder="toi@email.com"></div>
+    <button class="btn btn-primary btn-block" onclick="doAuth('Email')">Continuer par email ${I('chevron','ic-sm')}</button>
+    <div class="divider">démo</div>
+    <p style="font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6">Un lien de connexion simulé serait envoyé à cette adresse.</p>`;
+  else if(m==='google') p.innerHTML=`
+    <button class="btn btn-block" style="background:#fff;color:#111;padding:14px;font-weight:700" onclick="doAuth('Google')">Continuer avec Google</button>
+    <div class="divider">démo</div>
+    <p style="font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6">Aucune connexion réelle : le prototype simule l'authentification.</p>`;
+  else if(m==='call') p.innerHTML=`
+    <div class="field"><label>Numéro de téléphone</label><input id="aPhone" type="tel" placeholder="+33 6 12 34 56 78"></div>
+    <button class="btn btn-primary btn-block" onclick="doAuth('Appel')">Recevoir un code par appel ${I('chevron','ic-sm')}</button>
+    <div class="divider">démo</div>
+    <p style="font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6">Le code de vérification simulé est accepté automatiquement.</p>`;
+  else p.innerHTML=`
+    <div class="field"><label>Identifiant</label><input id="aId" placeholder="pseudo ou email"></div>
+    <div class="field"><label>Mot de passe</label><input id="aPwd" type="password" placeholder="••••••••"></div>
+    <button class="btn btn-primary btn-block" onclick="doAuth('ID + Mot de passe')">Se connecter ${I('chevron','ic-sm')}</button>
+    <div style="text-align:center;margin-top:14px"><a style="font-size:11.5px;color:var(--muted);cursor:pointer" onclick="toast('Lien de réinitialisation envoyé (démo).','info')">Mot de passe oublié ?</a></div>`;
+}
+function doAuth(method){
+  const mail=document.getElementById('aMail')?.value||document.getElementById('aId')?.value||'';
+  const phone=document.getElementById('aPhone')?.value||'';
+  const name = mail.split('@')[0] || (phone?phone.slice(-9):'Athlète');
+  S.user={name:name.charAt(0).toUpperCase()+name.slice(1), mail:mail||phone||'demo@pousse-encore.app', method};
+  save(); closeAuth();
+  if(!S.obDone) startOnboarding(); else enterApp();
+  toast('Connexion réussie — bienvenue '+S.user.name+'.');
+}
+
+/* ---------- onboarding ---------- */
+const OB=[
+ {i:'calendar',t:'365 jours, 365 défis',p:'Jour 1 = 1 pompe, jour 365 = 365 pompes. Choisis chaque jour ton mode : Fragmenté (séries réparties) ou Enchaîné (tout d\'un bloc).'},
+ {i:'camera',t:'Réalisation face caméra',p:'Lance ta séance sur l\'écran Face Caméra : caméra réelle de l\'appareil, ou mode simulation interactif pour tester comptage, variantes et validation.'},
+ {i:'activity',t:'Mini Coach & niveaux',p:'L\'offre Avancé ajoute les niveaux Avancé et Confirmé, plus un Mini Coach : historique, progression et conseils posturaux ciblés.'},
+ {i:'crown',t:'Défis Pro & parrainage',p:'L\'offre Max débloque 3 défis Pro avec toutes les variantes obligatoires, et le parrainage : un filleul Avancé = ton Max offert.'}
+];
+let obI=0;
+function startOnboarding(){ obI=0; renderOb(); show('screen-onboarding'); }
+function renderOb(){
+  const o=OB[obI];
+  document.getElementById('obIcon').innerHTML=I(o.i,'ic-xl');
+  document.getElementById('obTitle').textContent=o.t;
+  document.getElementById('obText').textContent=o.p;
+  document.getElementById('obDots').innerHTML=OB.map((_,i)=>`<i class="${i===obI?'on':''}"></i>`).join('');
+  document.getElementById('obNext').innerHTML = obI===OB.length-1?'Ouvrir l\'app '+I('chevron','ic-sm'):'Suivant '+I('chevron','ic-sm');
+}
+function nextOb(){ if(obI<OB.length-1){obI++;renderOb();} else skipOnboarding(); }
+function skipOnboarding(){ S.obDone=true; save(); enterApp(); }
+
+/* ---------- app ---------- */
+function enterApp(){ show('screen-app'); renderAll(); }
+function switchTab(t){
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.toggle('on',p.id==='tab-'+t));
+  document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  window.scrollTo({top:0,behavior:'smooth'}); renderAll();
+}
+function renderAll(){ renderPlan(); renderFocus(); renderChallenges(); renderCoach(); renderReferral(); renderPlans(); renderAccount(); }
+
+function renderPlan(){
+  document.getElementById('planTag').textContent=PLANS[S.plan].name;
+  document.getElementById('coachSection').style.display = planRank(S.plan)>=1?'block':'none';
+}
+
+/* ---------- focus 365 ---------- */
+function effSeries(){ return Math.min(S.series365, Math.max(1,S.day)); }
+function seriesList(){ const t=S.day,n=effSeries(),base=Math.floor(t/n),rem=t%n,out=[];
+  for(let i=0;i<n;i++) out.push(base+(i<rem?1:0)); return out; }
+function pct365(){ return Math.min(100,Math.round((S.day-1)/365*100)); }
+
+function renderFocus(){
+  const p=pct365(), series=seriesList();
+  document.getElementById('focus365').innerHTML=`
+  <div class="focus">
+    <div>
+      <div class="eyebrow">Focus du jour</div>
+      <div class="focus-day"><b>J${S.day}</b><span>sur 365</span></div>
+      <h3>${S.mode365==='fragmente'?'Volume réparti en '+effSeries()+' séries':'Volume enchaîné d\'un bloc'}</h3>
+      <p class="fdesc">${S.mode365==='fragmente'
+        ? 'Répartis les '+S.day+' pompes du jour sur '+effSeries()+' séries. Tu peux ajuster le découpage à tout moment.'
+        : 'Réalise les '+S.day+' pompes du jour sans fractionner. Le mode est modifiable à tout moment.'}</p>
+      <div class="seg" role="group" aria-label="Mode du jour">
+        <button class="${S.mode365==='fragmente'?'on':''}" onclick="setMode365('fragmente')">${I('layers')}Fragmenté</button>
+        <button class="${S.mode365==='enchaine'?'on':''}" onclick="setMode365('enchaine')">${I('link')}Enchaîné</button>
+      </div>
+      <div class="series-preview">${S.mode365==='fragmente'
+        ? series.map(n=>`<i>${n} reps</i>`).join('')
+        : `<i>${S.day} reps d'un seul bloc</i>`}</div>
+    </div>
+    <div class="focus-right">
+      <div class="ring" style="--p:${p}"><div class="ring-in"><b>${p}%</b><span>Année</span></div></div>
+      <button class="btn btn-primary" onclick="openDetail('c365')">${I('camera','ic-sm')}Lancer la séance</button>
+      <div class="focus-note">${I('clock')}${S.day} pompes · ${S.mode365==='fragmente'?effSeries()+' séries':'1 série'}</div>
+    </div>
+  </div>`;
+}
+
+/* ---------- challenges ---------- */
+function challengeState(id){ return S.progress[id]||(S.progress[id]={done:false,sets:0}); }
+function setFilter(f){ S.filter=f; save(); renderChallenges(); }
+
+function renderChallenges(){
+  const list=CHALLENGES.filter(c=>c.id!=='c365');
+  const counts={ all:list.length, base:0, avance:0, max:0 };
+  list.forEach(c=>counts[c.tier]++);
+  ['all','base','avance','max'].forEach(k=>{ const el=document.getElementById('c-'+k); if(el) el.textContent=counts[k]; });
+  document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b.dataset.f===S.filter));
+  const shown = S.filter==='all'?list:list.filter(c=>c.tier===S.filter);
+  document.getElementById('filterCount').textContent = shown.length+' défi'+(shown.length>1?'s':'')+' affiché'+(shown.length>1?'s':'');
+
+  document.getElementById('challengeGrid').innerHTML = shown.length?shown.map(c=>{
+    const ok=canAccess(c.tier), st=challengeState(c.id);
+    let meta='', prog='', extra='';
+    if(c.kind==='beginner'){
+      meta=`<div class="ch-tags"><span class="chip muted">5 normales</span><span class="chip muted">5 écartées</span><span class="chip">5 ${S.beginnerType}</span></div>`;
+    } else {
+      const unlocked=c.variants.filter(v=>!v.unlockAt||st.sets>=v.unlockAt).length;
+      const reps=c.variants.reduce((a,v)=>a+v.r,0);
+      prog=`<div class="prog"><i style="width:${st.done?100:Math.round(unlocked/c.variants.length*100)}%"></i></div>
+        <div class="ch-meta"><span>${unlocked}/${c.variants.length} variantes</span><span class="dot"></span><span>${reps} reps</span>
+        ${st.done?`<span class="dot"></span><span style="color:var(--lime)">Complété</span>`:''}</div>`;
+    }
+    return `<article class="ch ${ok?'':'locked'}">
+      <div class="ch-top">
+        <div class="ch-ic">${I(c.icon,'ic-lg')}</div>
+        <div class="ch-tags">${c.tags.map(t=>`<span class="chip ${t==='Max'?'orange':t==='Avancé'?'blue':'muted'}">${t}</span>`).join('')}</div>
+      </div>
+      <h3>${c.name}</h3>
+      <p class="desc">${c.desc}</p>
+      ${meta}${prog}
+      <div class="ch-foot">
+        ${ok
+          ? `<button class="btn ${st.done?'btn-quiet':'btn-ghost'} btn-block" onclick="openDetail('${c.id}')">${st.done?I('refresh','ic-sm')+'Rejouer':I('play','ic-sm')+'Configurer & lancer'}</button>`
+          : `<div class="lock-line">${I('lock','ic-sm')}Inclus dans l'offre ${c.tier==='avance'?'Avancé':'Max'}<a onclick="switchTab('offres')">Débloquer</a></div>`}
+      </div>
+    </article>`;
+  }).join('') : `<div class="empty-filter">Aucun défi dans cette catégorie.</div>`;
+
+  document.getElementById('streakChip').textContent=`Série : ${Math.max(0,S.day-1)} jours`;
+}
+
+/* ---------- coach ---------- */
+function renderCoach(){
+  if(planRank(S.plan)<1) return;
+  const totalReps=S.sessions.reduce((a,s)=>a+s.reps,0);
+  document.getElementById('coachKpis').innerHTML=`
+    <div class="kpi"><b>${S.sessions.length}</b><span>Séances</span></div>
+    <div class="kpi"><b>${totalReps}</b><span>Pompes</span></div>
+    <div class="kpi"><b>J${S.day}</b><span>Progression</span></div>`;
+  const days=[...Array(7)].map((_,i)=>{ const d=new Date(); d.setDate(d.getDate()-(6-i));
+    const key=d.toDateString(); return S.sessions.filter(s=>new Date(s.date).toDateString()===key).reduce((a,s)=>a+s.reps,0); });
+  const mx=Math.max(...days,10);
+  document.getElementById('coachBars').innerHTML=days.map((v,i)=>{
+    const d=new Date(); d.setDate(d.getDate()-(6-i));
+    return `<div style="height:${Math.max(5,v/mx*100)}%" title="${v} reps"><span>${['D','L','M','M','J','V','S'][d.getDay()]}</span></div>`;}).join('');
+  const t=TIPS[S.tipIndex%TIPS.length];
+  document.getElementById('coachTip').innerHTML=`<b>${I('info','ic-sm')}${t[0]}</b>${t[1]}`;
+  document.getElementById('coachHist').innerHTML = S.sessions.length
+    ? S.sessions.slice(0,12).map(s=>`<div class="h"><b>${s.name}</b><div style="text-align:right"><b style="color:var(--lime)">${s.reps} reps</b><br><span>${fmtDate(s.date)} · ${s.detail}</span></div></div>`).join('')
+    : `<div class="empty">Aucune séance pour l'instant.<br>Lance un défi face caméra pour démarrer ton suivi.</div>`;
+}
+function coachTip(d){ S.tipIndex=(S.tipIndex+d+TIPS.length)%TIPS.length; save(); renderCoach(); }
+
+/* ---------- referral ---------- */
+function renderReferral(){
+  document.getElementById('refCode').value=S.refCode;
+  document.getElementById('refStatus').innerHTML=`
+    <div class="s"><b>${S.plan==='max'?'Éligible':'Non'}</b><span>Parrain en offre Max</span></div>
+    <div class="s"><b>${S.refConversions}</b><span>Filleul converti</span></div>
+    <div class="s"><b>${S.refEarned?'Max':'—'}</b><span>Récompense obtenue</span></div>
+    <div class="s"><b>${S.refUsed?'Consommé':'Disponible'}</b><span>Statut du code</span></div>`;
+}
+function copyCode(){ navigator.clipboard?.writeText(S.refCode); toast('Code copié : '+S.refCode); }
+function simulateFilleul(){
+  if(S.refUsed){ toast('Anti-abus : ce code a déjà été utilisé par un filleul.','err'); return; }
+  if(S.plan!=='max'){ toast('Règle : seul un parrain en offre Max est éligible à la récompense.','err'); return; }
+  S.refUsed=true; S.refConversions++; S.refEarned=true; save(); renderReferral();
+  toast('Paiement Avancé validé par le filleul — ton abonnement Max est offert.');
+}
+function simulateFilleulAbuse(){
+  toast('Anti-abus : code déjà consommé, comptes liés ou paiement non validé — récompense bloquée.','err');
+}
+function applySponsorCode(){
+  const v=document.getElementById('sponsorInput').value.trim().toUpperCase();
+  const msg=document.getElementById('sponsorMsg');
+  if(!v){ msg.innerHTML='<span style="color:var(--red)">Entre un code valide.</span>'; return; }
+  if(v===S.refCode){ msg.innerHTML='<span style="color:var(--red)">Tu ne peux pas parrainer toi-même.</span>'; return; }
+  S.sponsorApplied=v; save();
+  msg.innerHTML=`<span style="color:var(--lime)">Code ${v} enregistré. Il sera appliqué à ta prochaine souscription Avancé.</span>`;
+  toast('Code parrain appliqué.');
+}
+
+/* ---------- plans ---------- */
+function renderPlans(){
+  document.getElementById('plansGrid').innerHTML=Object.entries(PLANS).map(([k,p])=>{
+    const cur=S.plan===k, hot=k==='max';
+    return `<div class="plan ${hot?'hot':''}">
+      ${hot?'<div class="ribbon">Parrainage : Max offert</div>':''}
+      <div class="pname">${I(p.icon,'ic-lg')}${p.name}</div>
+      <div class="price">${p.price}<small>${p.period}</small></div>
+      <ul>${p.feats.map(f=>`<li>${I('check')}${f}</li>`).join('')}${p.no.map(f=>`<li class="no">${I('x')}${f}</li>`).join('')}</ul>
+      ${cur?`<div class="current">${I('check','ic-sm')}Offre actuelle</div>`
+        :`<button class="btn ${hot?'btn-primary':'btn-ghost'} btn-block" onclick="subscribe('${k}')">${k==='base'?'Revenir en Base':'Souscrire '+p.name}</button>`}
+    </div>`;}).join('');
+}
+function subscribe(k){
+  if(k==='base'){ S.plan='base'; S.subscription=null; save(); renderAll(); toast('Tu es maintenant sur l\'offre Base.'); return; }
+  const wasMax=S.plan==='max';
+  S.plan=k;
+  S.subscription={plan:k, startedAt:new Date().toISOString(), status:'active', cancelledAt:null, endDate:null, refundRequested:false, refundStatus:null};
+  if(k==='avance' && S.sponsorApplied){
+    S.sponsorApplied=null; save(); renderAll();
+    toast(wasMax?'Souscription Avancé validée — ton parrain Max recevra son Max offert.':'Offre Avancé activée. Récompense parrain en attente de validation.');
+    return;
+  }
+  save(); renderAll();
+  toast(k==='max'?'Offre Max activée — défis Pro débloqués.':'Offre Avancé activée — niveaux et Mini Coach débloqués.');
+}
+
+/* ---------- account ---------- */
+function fmtDate(d){ return new Date(d).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'}); }
+function addMonth(iso){ const d=new Date(iso); d.setMonth(d.getMonth()+1); return d; }
+
+function renderAccount(){
+  const u=S.user||{name:'Démo',mail:'demo@pousse-encore.app',method:'Email'};
+  document.getElementById('acctName').textContent=u.name;
+  document.getElementById('acctMail').textContent=u.mail;
+  document.getElementById('acctMethod').textContent=u.method;
+  document.getElementById('acctAvatar').textContent=(u.name[0]||'U').toUpperCase();
+  document.getElementById('acctPlan').textContent=PLANS[S.plan].name;
+  document.getElementById('acctCode').textContent=S.refCode;
+  document.getElementById('acctSessions').textContent=S.sessions.length;
+  document.getElementById('acctReps').textContent=S.sessions.reduce((a,s)=>a+s.reps,0);
+  document.getElementById('acctDay').textContent='Jour '+S.day;
+  document.getElementById('acctDone').textContent=Object.values(S.progress).filter(p=>p.done).length;
+
+  const sub=S.subscription;
+  document.getElementById('subPlan').textContent = S.plan==='base' ? 'Base — gratuit' : PLANS[S.plan].name+' — '+PLANS[S.plan].price+' / mois';
+  const statusEl=document.getElementById('subStatus');
+  const dateLabel=document.getElementById('subDateLabel'), dateEl=document.getElementById('subDate');
+  if(S.plan==='base' || !sub){
+    statusEl.className='sub-badge'; statusEl.innerHTML=I('check','ic-sm')+'Actif';
+    dateLabel.textContent='Renouvellement'; dateEl.textContent='Aucun';
+  } else if(sub.status==='cancelled'){
+    statusEl.className='sub-badge off'; statusEl.innerHTML=I('alert','ic-sm')+'Résilié';
+    dateLabel.textContent='Accès jusqu\'au'; dateEl.textContent=fmtDate(sub.endDate);
+  } else {
+    statusEl.className='sub-badge'; statusEl.innerHTML=I('check','ic-sm')+'Actif';
+    dateLabel.textContent='Prochain renouvellement'; dateEl.textContent=fmtDate(addMonth(sub.startedAt));
+  }
+}
+function logout(){ S.user=null; save(); show('screen-landing'); toast('Déconnecté (démo).'); }
+function resetData(){ if(!confirm('Réinitialiser toutes les données de démonstration ?')) return;
+  localStorage.removeItem(LS); S=DEF_STATE(); show('screen-landing'); toast('Données réinitialisées.'); }
+
+/* =========================================================
+   DÉTAIL DU DÉFI
+   ========================================================= */
+let detailId=null;
+function openDetail(id){
+  detailId=id;
+  const c=CHALLENGES.find(x=>x.id===id);
+  if(!canAccess(c.tier)){ toast('Cette offre ne donne pas accès à ce défi.','err'); return; }
+  const st=challengeState(id);
+  let cfg='';
+  if(c.kind==='365'){
+    cfg=`
+      <div class="sec-title" style="margin-top:8px"><h3 style="font-size:13px">Mode du jour</h3></div>
+      <div class="opt-group">
+        <button class="opt ${S.mode365==='fragmente'?'on':''}" onclick="setMode365('fragmente')">
+          <b>${I('layers')}Fragmenté</b><small>Choisis le nombre de séries à répartir dans la journée.</small></button>
+        <button class="opt ${S.mode365==='enchaine'?'on':''}" onclick="setMode365('enchaine')">
+          <b>${I('link')}Enchaîné</b><small>Réalise tout le volume du jour sans le fractionner.</small></button>
+      </div>
+      ${S.mode365==='fragmente'?`
+        <div class="field" style="margin-top:16px">
+          <label>Nombre de séries : <b style="color:var(--lime)" id="serLbl">${effSeries()}</b></label>
+          <input type="range" min="1" max="${Math.min(10,S.day)}" value="${effSeries()}" style="width:100%;accent-color:var(--lime)" oninput="setSeries(this.value)">
+        </div>
+        <div class="series-preview" id="serPrev">${seriesList().map(n=>`<i>${n} reps</i>`).join('')}</div>`:''}
+      <div class="panel" style="margin-top:16px;background:#0A0C0F">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px">
+          <span style="color:var(--muted)">Objectif du jour</span><b style="color:var(--orange);font-size:17px">${S.day} pompes</b></div>
+      </div>`;
+  } else if(c.kind==='beginner'){
+    cfg=`
+      <div class="sec-title" style="margin-top:8px"><h3 style="font-size:13px">3ᵉ série — variante au choix</h3></div>
+      <div class="opt-group" style="grid-template-columns:repeat(3,1fr)">
+        ${['diamant','claquées','sautées'].map(t=>`
+          <button class="opt ${S.beginnerType===t?'on':''}" onclick="setBeginner('${t}')"><b>${t}</b><small>5 répétitions</small></button>`).join('')}
+      </div>
+      <div class="var-list" style="margin-top:16px">
+        <div class="var-row"><div class="vn">5 × Pompes normales<small>Série 1</small></div><span class="chip">5</span></div>
+        <div class="var-row"><div class="vn">5 × Pompes écartées<small>Série 2</small></div><span class="chip">5</span></div>
+        <div class="var-row"><div class="vn">5 × Pompes ${S.beginnerType}<small>Série 3 — au choix</small></div><span class="chip orange">5</span></div>
+      </div>`;
+  } else {
+    cfg=`<div class="sec-title" style="margin-top:8px"><h3 style="font-size:13px">Circuit — toutes les variantes obligatoires</h3></div>
+      <div class="var-list">
+      ${c.variants.map((v,i)=>{
+        const unlocked=!v.unlockAt||st.sets>=v.unlockAt;
+        return `<div class="var-row ${unlocked?'':'locked'}">
+          <div class="vn">${v.n}<small>${unlocked?(v.unlockAt?`Débloquée · palier ${v.unlockAt}`:'Disponible'):`${I('lock','ic-sm')} Se débloque après ${v.unlockAt} séries validées`}</small></div>
+          <input type="number" min="1" max="999" value="${v.r}" ${unlocked?'':'disabled'} onchange="setVarRep('${c.id}',${i},this.value)">
+          <span class="chip muted">reps</span></div>`;}).join('')}
+      </div>
+      <div class="warn-line">${I('alert','ic-sm')}<span>Validation impossible tant que toutes les variantes prévues ne sont pas réalisées. Aucun skip.</span></div>`;
+  }
+  document.getElementById('detailContent').innerHTML=`
+    <span class="chip ${c.tier==='max'?'orange':c.tier==='avance'?'blue':''}">${PLANS[c.tier].name}</span>
+    <h3 style="margin-top:12px;display:flex;align-items:center;gap:10px">${I(c.icon,'ic-lg')}${c.name}</h3>
+    <div class="sub">${c.desc}</div>
+    ${cfg}
+    <button class="btn btn-primary btn-block" style="margin-top:20px" onclick="startSession('${c.id}')">${I('camera','ic-sm')}Lancer la réalisation face caméra</button>`;
+  document.getElementById('detailModal').classList.remove('hidden');
+}
+function closeDetail(){ document.getElementById('detailModal').classList.add('hidden'); detailId=null; }
+function setMode365(m){ S.mode365=m; save(); renderAll(); if(detailId==='c365') openDetail('c365'); }
+function setSeries(v){ S.series365=Math.min(Math.max(1,+v),Math.min(10,S.day)); save();
+  const l=document.getElementById('serLbl'); if(l) l.textContent=effSeries();
+  const p=document.getElementById('serPrev'); if(p) p.innerHTML=seriesList().map(n=>`<i>${n} reps</i>`).join('');
+  renderAll(); }
+function setBeginner(t){ S.beginnerType=t; save(); renderAll(); if(detailId==='beginner') openDetail('beginner'); }
+function setVarRep(id,i,val){ const c=CHALLENGES.find(x=>x.id===id); c.variants[i].r=Math.max(1,+val||1); }
+
+/* =========================================================
+   FACE CAMÉRA
+   ========================================================= */
+let cam=null, autoTimer=null, stream=null;
+
+function startSession(id){
+  const c=CHALLENGES.find(x=>x.id===id); const st=challengeState(id);
+  let steps=[];
+  if(c.kind==='365'){
+    steps = S.mode365==='fragmente'
+      ? seriesList().map((n,i)=>({label:`Série ${i+1}`,target:n,reps:0}))
+      : [{label:'Enchaîné — volume du jour',target:S.day,reps:0}];
+  } else if(c.kind==='beginner'){
+    steps=[{label:'Pompes normales',target:5,reps:0},{label:'Pompes écartées',target:5,reps:0},{label:'Pompes '+S.beginnerType,target:5,reps:0}];
+  } else {
+    steps=c.variants.map(v=>({label:v.n,target:v.r,reps:0,locked:!!v.unlockAt&&st.sets<v.unlockAt}));
+  }
+  cam={c,steps,cur:0,mode:'sim'};
+  closeDetail();
+  document.getElementById('cameraOverlay').classList.remove('hidden');
+  document.getElementById('camTitle').childNodes[0].nodeValue=c.name;
+  document.getElementById('camSubtitle').textContent =
+    c.kind==='365' ? `Jour ${S.day} · ${S.mode365==='fragmente'?effSeries()+' séries':'mode enchaîné'} · ${S.day} répétitions`
+    : c.kind==='beginner' ? `Enchaînement 5 + 5 + 5 · variante ${S.beginnerType}`
+    : 'Circuit — variantes obligatoires, aucun skip';
+  logFeed('Session lancée. Bonne série.');
+  renderCam();
+}
+
+function nextStepIndex(){
+  if(!cam) return -1;
+  return cam.steps.findIndex(s=>!s.locked && s.reps<s.target);
+}
+function renderCam(){
+  if(!cam) return;
+  document.getElementById('camSteps').innerHTML=cam.steps.map((s,i)=>{
+    const done=s.reps>=s.target;
+    return `<div class="step ${i===cam.cur?'on':''} ${done?'done':''}">
+      <div class="dot">${done?I('check'):s.locked?I('lock'):i+1}</div>
+      <b>${s.label}${s.locked?' — verrouillée':''}</b>
+      <span>${s.locked?'—':s.reps+'/'+s.target}</span>
+    </div>`;}).join('');
+  const s=cam.steps[cam.cur];
+  document.getElementById('repNum').textContent=s?Math.min(s.reps,s.target):0;
+  document.getElementById('repLabel').textContent=s?s.label:'Terminé';
+  const remaining=cam.steps.filter(x=>!x.locked && x.reps<x.target).length;
+  const total=cam.steps.filter(x=>!x.locked).reduce((a,x)=>a+x.target,0);
+  const finishBtn=document.getElementById('finishBtn');
+  finishBtn.disabled=false;
+  finishBtn.innerHTML = remaining>0
+    ? `${I('flag','ic-sm')}Valider le défi (${remaining} étape${remaining>1?'s':''} restante${remaining>1?'s':''})`
+    : `${I('flag','ic-sm')}Valider le défi complet · ${total} reps`;
+  document.getElementById('validateBtn').disabled = !s || s.reps<s.target;
+}
+
+function addRep(n){
+  if(!cam) return;
+  const s=cam.steps[cam.cur];
+  if(!s) return;
+  if(s.locked){ toast('Variante verrouillée — progresse pour la débloquer.','err'); return; }
+  s.reps=Math.min(s.target,s.reps+n);
+  if(s.reps>=s.target){
+    logFeed(`${s.label} : ${s.target}/${s.target} validées`);
+    const nx=nextStepIndex();
+    if(nx>-1) cam.cur=nx;
+    else logFeed('Toutes les étapes sont complètes — valide le défi.');
+  } else if(n>1) logFeed(`+${n} reps → ${s.label} ${s.reps}/${s.target}`);
+  renderCam();
+}
+function validateStep(){
+  const s=cam&&cam.steps[cam.cur];
+  if(!s||s.reps<s.target){ toast('Étape incomplète : réalise toutes les répétitions avant de valider.','err'); return; }
+  const nx=nextStepIndex();
+  if(nx>-1){ cam.cur=nx; logFeed('Étape suivante : '+cam.steps[nx].label); }
+  else finishChallenge();
+  renderCam();
+}
+function toggleAuto(){
+  const b=document.getElementById('autoBtn');
+  if(autoTimer){ clearInterval(autoTimer); autoTimer=null; b.innerHTML=I('play','ic-sm')+'Auto'; return; }
+  b.innerHTML=I('pause','ic-sm')+'Stop';
+  autoTimer=setInterval(()=>{
+    if(!cam){ clearInterval(autoTimer); autoTimer=null; return; }
+    addRep(1);
+    if(Math.random()<.28) postureCheck(true);
+  },520);
+}
+const POSE_OK=['Posture OK — dos aligné','Amplitude complète','Coudes à 45°','Gainage stable'];
+const POSE_BAD=['Hanches trop basses — remonte le bassin','Descends plus bas, poitrine au sol','Ne bloque pas ta respiration','Épaules trop avancées — recule légèrement'];
+function postureCheck(auto){
+  const flag=document.getElementById('poseFlag');
+  const bad=Math.random()<.3;
+  const txt=bad?POSE_BAD[Math.floor(Math.random()*POSE_BAD.length)]:POSE_OK[Math.floor(Math.random()*POSE_OK.length)];
+  flag.textContent=txt; flag.classList.toggle('bad',bad);
+  if(!auto) logFeed(txt, bad?'bad':'ok');
+  setTimeout(()=>{ flag.textContent='Posture OK'; flag.classList.remove('bad'); },2600);
+}
+function logFeed(msg,type){
+  const l=document.getElementById('feedbackLog');
+  const d=document.createElement('div'); d.textContent=msg; if(type==='bad') d.className='bad';
+  l.prepend(d); while(l.children.length>14) l.lastChild.remove();
+}
+
+function setCamMode(m){
+  if(!cam) return;
+  cam.mode=m;
+  document.getElementById('modeSim').classList.toggle('on',m==='sim');
+  document.getElementById('modeReal').classList.toggle('on',m==='real');
+  document.getElementById('simPanel').style.display = m==='sim'?'block':'none';
+  const v=document.getElementById('camVideo'), ph=document.getElementById('camPlaceholder');
+  if(m==='real'){
+    navigator.mediaDevices?.getUserMedia({video:{facingMode:'user'},audio:false})
+      .then(s=>{ stream=s; v.srcObject=s; v.classList.remove('hidden'); ph.classList.add('hidden');
+        logFeed('Caméra active — comptage manuel et validation posture.'); })
+      .catch(()=>{ v.classList.add('hidden'); ph.classList.remove('hidden');
+        ph.innerHTML=`<div class="big">${I('camera','ic-xl')}</div>Accès caméra refusé ou indisponible.<br>Reste en mode <b style="color:var(--txt)">Simulation</b> pour tester le défi.`;
+        toast('Caméra indisponible — mode simulation conservé.','err'); cam.mode='sim';
+        document.getElementById('modeSim').classList.add('on'); document.getElementById('modeReal').classList.remove('on');
+        document.getElementById('simPanel').style.display='block'; });
+  } else {
+    if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; }
+    v.classList.add('hidden'); ph.classList.remove('hidden');
+    logFeed('Mode simulation activé.');
+  }
+}
+
+function finishChallenge(){
+  if(!cam) return;
+  const required=cam.steps.filter(s=>!s.locked);
+  const undone=required.filter(s=>s.reps<s.target);
+  if(undone.length){
+    toast(`Validation bloquée : ${undone.length} variante(s) non réalisée(s). Aucun skip autorisé.`,'err');
+    logFeed('Validation bloquée : toutes les variantes prévues doivent être réalisées.','bad');
+    return;
+  }
+  const c=cam.c, st=challengeState(c.id);
+  const total=required.reduce((a,s)=>a+s.target,0);
+  let detail='';
+  if(c.kind==='365'){ detail = S.mode365==='fragmente'?`${effSeries()} séries`:'enchaîné'; S.dayDone.push(S.day); S.day=Math.min(365,S.day+1); }
+  else if(c.kind==='beginner'){ detail='5 + 5 + 5 · '+S.beginnerType; }
+  else { st.sets++; st.done=true; detail=`circuit ${st.sets}${st.sets>1?' (rejeu)':''}`; }
+  S.sessions.unshift({date:new Date().toISOString(),name:c.name,reps:total,detail});
+  save();
+  const dayMsg = c.kind==='365' ? ` Jour ${S.day} débloqué.` : '';
+  stopSession(false);
+  renderAll();
+  toast(`Défi validé : ${total} pompes.${dayMsg}`);
+}
+
+function stopSession(ask){
+  if(ask && cam && cam.steps.some(s=>s.reps>0) && !confirm('Quitter la session en cours ? La progression de cette séance sera perdue.')) return;
+  if(autoTimer){ clearInterval(autoTimer); autoTimer=null; }
+  if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; }
+  const v=document.getElementById('camVideo');
+  v.classList.add('hidden'); v.srcObject=null;
+  document.getElementById('camPlaceholder').classList.remove('hidden');
+  document.getElementById('feedbackLog').innerHTML='';
+  document.getElementById('autoBtn').innerHTML=I('play','ic-sm')+'Auto';
+  document.getElementById('cameraOverlay').classList.add('hidden');
+  cam=null; renderAll();
+}
+
+/* =========================================================
+   LÉGAL
+   ========================================================= */
+function openLegal(key){
+  if(!LEGAL[key]) key='cgv';
+  document.getElementById('legalNav').innerHTML=Object.entries(LEGAL).map(([k,v])=>
+    `<button class="${k===key?'on':''}" onclick="renderLegal('${k}')">${v.label}</button>`).join('');
+  renderLegal(key);
+  document.getElementById('legalModal').classList.remove('hidden');
+}
+function renderLegal(key){
+  const l=LEGAL[key];
+  document.getElementById('legalNav').querySelectorAll('button').forEach(b=>{
+    b.classList.toggle('on', b.textContent===l.label);
+  });
+  document.getElementById('legalContent').innerHTML=`<h4 style="font-size:15px;margin-top:0">${l.title}</h4>${l.html}`;
+  document.getElementById('legalContent').scrollTop=0;
+}
+function closeLegal(){ document.getElementById('legalModal').classList.add('hidden'); }
+
+/* =========================================================
+   COOKIES
+   ========================================================= */
+function initCookies(){
+  if(!S.consent) document.getElementById('cookieBanner').classList.remove('hidden');
+}
+function consentAll(accept){
+  S.consent={necessary:true, analytics:accept, personalization:accept, marketing:accept, date:new Date().toISOString()};
+  save();
+  document.getElementById('cookieBanner').classList.add('hidden');
+  document.getElementById('cookieModal').classList.add('hidden');
+  toast(accept?'Cookies acceptés. Merci.':'Cookies non essentiels refusés.');
+}
+function openCookieSettings(){
+  document.getElementById('cookieBanner').classList.add('hidden');
+  const c=S.consent||{analytics:false,personalization:false,marketing:false};
+  document.getElementById('ckAnalytics').checked=!!c.analytics;
+  document.getElementById('ckPersonalization').checked=!!c.personalization;
+  document.getElementById('ckMarketing').checked=!!c.marketing;
+  document.getElementById('cookieModal').classList.remove('hidden');
+}
+function closeCookieSettings(){
+  document.getElementById('cookieModal').classList.add('hidden');
+  if(!S.consent) document.getElementById('cookieBanner').classList.remove('hidden');
+}
+function saveCookieSettings(){
+  S.consent={necessary:true,
+    analytics:document.getElementById('ckAnalytics').checked,
+    personalization:document.getElementById('ckPersonalization').checked,
+    marketing:document.getElementById('ckMarketing').checked,
+    date:new Date().toISOString()};
+  save();
+  document.getElementById('cookieBanner').classList.add('hidden');
+  document.getElementById('cookieModal').classList.add('hidden');
+  toast('Préférences de cookies enregistrées.');
+}
+
+/* =========================================================
+   ABONNEMENT
+   ========================================================= */
+let subView='main';
+function openManageSub(){ subView='main'; renderSub(); document.getElementById('subModal').classList.remove('hidden'); }
+function closeManageSub(){ document.getElementById('subModal').classList.add('hidden'); }
+function refundEligible(){
+  const sub=S.subscription;
+  if(!sub) return false;
+  return (Date.now()-new Date(sub.startedAt).getTime()) <= 14*86400000;
+}
+function renderSub(){
+  const box=document.getElementById('subContent');
+  if(S.plan==='base'||!S.subscription){
+    box.innerHTML=`
+      <h3>Abonnement</h3>
+      <div class="sub">Tu es actuellement sur l'offre gratuite <b>Base</b>. Aucun paiement n'est enregistré.</div>
+      <div class="panel" style="margin-top:16px;background:var(--card)">
+        <div class="list-row"><span>Formule</span><b>Base — 0 €</b></div>
+        <div class="list-row"><span>Engagement</span><b>Aucun</b></div>
+        <div class="list-row"><span>Prochain prélèvement</span><b>Aucun</b></div>
+      </div>
+      <button class="btn btn-primary btn-block" style="margin-top:16px" onclick="closeManageSub();switchTab('offres')">Voir les offres</button>`;
+    return;
+  }
+  const sub=S.subscription, plan=PLANS[sub.plan];
+  const end=sub.endDate?fmtDate(sub.endDate):fmtDate(addMonth(sub.startedAt));
+
+  if(subView==='cancel'){
+    box.innerHTML=`
+      <h3>Résilier l'abonnement</h3>
+      <div class="sub">Tu conserves l'accès à l'offre ${plan.name} jusqu'au <b style="color:var(--txt)">${end}</b>. Aucun nouveau prélèvement ne sera effectué.</div>
+      <div class="warn-line" style="margin-top:14px">${I('alert','ic-sm')}<span>La résiliation prend effet à la fin de la période en cours. Ton historique et tes défis restent conservés.</span></div>
+      <div class="field" style="margin-top:16px"><label>Motif (facultatif)</label>
+        <select id="cancelReason"><option value="">Sans précision</option><option>Trop cher</option><option>Je n'utilise plus le service</option><option>Manque de temps</option><option>Problème technique</option><option>Autre</option></select></div>
+      <div style="display:flex;gap:8px;margin-top:18px">
+        <button class="btn btn-ghost" style="flex:1" onclick="subView='main';renderSub()">Retour</button>
+        <button class="btn btn-danger" style="flex:1" onclick="cancelSubscription()">Confirmer la résiliation</button>
+      </div>`;
+    return;
+  }
+
+  const cancelled=sub.status==='cancelled';
+  box.innerHTML=`
+    <h3>Gérer l'abonnement</h3>
+    <div class="sub">Offre ${plan.name} — ${plan.price} ${plan.period}.</div>
+    <div class="panel" style="margin-top:16px;background:var(--card)">
+      <div class="list-row"><span>Statut</span><span class="sub-badge ${cancelled?'off':''}">${I(cancelled?'alert':'check','ic-sm')}${cancelled?'Résilié':'Actif'}</span></div>
+      <div class="list-row"><span>Début de l'abonnement</span><b>${fmtDate(sub.startedAt)}</b></div>
+      <div class="list-row"><span>${cancelled?'Accès jusqu\'au':'Prochain renouvellement'}</span><b>${end}</b></div>
+      <div class="list-row"><span>Prix</span><b>${plan.price} TTC / mois</b></div>
+      <div class="list-row"><span>Remboursement</span><b>${sub.refundRequested?'Demande envoyée':(refundEligible()?'Éligible (14 jours)':'Non éligible')}</b></div>
+    </div>
+    ${cancelled?`
+      <div class="warn-line" style="margin-top:14px">${I('info','ic-sm')}<span>Ton abonnement est résilié. Tu gardes l'accès jusqu'au ${end}. Tu peux revenir en arrière à tout moment.</span></div>
+      <button class="btn btn-primary btn-block" style="margin-top:16px" onclick="reactivateSubscription()">Réactiver l'abonnement</button>`
+    :`
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
+        ${refundEligible()&&!sub.refundRequested?`<button class="btn btn-ghost btn-block" onclick="requestRefund()">${I('receipt','ic-sm')}Demander un remboursement (14 jours)</button>`:''}
+        <button class="btn btn-danger btn-block" onclick="subView='cancel';renderSub()">Résilier l'abonnement</button>
+      </div>`}
+    <p style="font-size:11px;color:var(--dim);line-height:1.6;margin-top:14px;text-align:center">
+      Résiliation sans frais, effective à la fin de la période en cours. Détails dans
+      <a style="color:var(--muted);text-decoration:underline;cursor:pointer" onclick="closeManageSub();openLegal('resiliation')">Résiliation & remboursement</a>.</p>`;
+}
+function cancelSubscription(){
+  const sub=S.subscription; if(!sub) return;
+  sub.status='cancelled'; sub.cancelledAt=new Date().toISOString();
+  sub.endDate=addMonth(sub.startedAt).toISOString();
+  sub.reason=document.getElementById('cancelReason')?.value||'';
+  save(); subView='main'; renderSub(); renderAccount();
+  toast('Abonnement résilié. Accès conservé jusqu\'au '+fmtDate(sub.endDate)+'.');
+}
+function reactivateSubscription(){
+  const sub=S.subscription; if(!sub) return;
+  sub.status='active'; sub.cancelledAt=null; sub.endDate=null;
+  save(); renderSub(); renderAccount(); toast('Abonnement réactivé.');
+}
+function requestRefund(){
+  const sub=S.subscription; if(!sub) return;
+  if(!refundEligible()){ toast('Délai de rétractation de 14 jours dépassé.','err'); return; }
+  if(!confirm('Confirmer la demande de remboursement intégral (droit de rétractation de 14 jours) ?')) return;
+  sub.refundRequested=true; sub.refundStatus='en cours';
+  save(); renderSub(); renderAccount();
+  toast('Demande de remboursement enregistrée — traitement sous 14 jours ouvrés.');
+}
+
+/* ---------- init ---------- */
+renderAll();
+if(S.user && S.obDone) enterApp(); else show('screen-landing');
+initCookies();
+</script>
+
+</body>
+</html>
